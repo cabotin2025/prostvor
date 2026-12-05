@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Создано Microsoft Visio, экспорт SVG hexagon_projects.svg Страница-1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events"
+		xmlns:v="http://schemas.microsoft.com/visio/2003/SVGExtensions/" width="2.37326in" height="2.05838in"
+		viewBox="0 0 170.874 148.204" xml:space="preserve" color-interpolation-filters="sRGB" class="st5">
+	<v:documentProperties v:langID="1049" v:metric="true" v:viewMarkup="false"/>
+
+	<style type="text/css">
+	<![CDATA[
+		.st1 {fill:#cb620c;stroke:#ffffff;stroke-linecap:round;stroke-linejoin:round;stroke-width:1}
+		.st2 {fill:#ffffff;stroke:#ffffff;stroke-linecap:butt;stroke-width:0.75}
+		.st3 {fill:none;stroke:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st4 {fill:#ffffff;font-family:Calibri;font-size:1.16666em;font-weight:bold}
+		.st5 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+	]]>
+	</style>
+
+	<g v:mID="0" v:index="1" v:groupContext="foregroundPage">
+		<title>Страница-1</title>
+		<v:pageProperties v:drawingScale="0.0393701" v:pageScale="0.0393701" v:drawingUnits="24" v:shadowOffsetX="8.50394"
+				v:shadowOffsetY="-8.50394"/>
+		<g id="group8-1" transform="translate(0.5,-0.5)" v:mID="8" v:groupContext="group">
+			<title>Лист.8</title>
+			<g id="shape9-2" v:mID="9" v:groupContext="shape">
+				<title>Лист.9</title>
+				<path d="M42.42 1 L127.4 1.02 L169.87 74.64 L127.41 148.19 L42.41 148.2 L0 74.64 L42.42 1 Z" class="st1"/>
+			</g>
+			<g id="shape10-4" v:mID="10" v:groupContext="shape" transform="translate(45.9277,-46.9897)">
+				<title>Интернет</title>
+				<v:userDefs>
+					<v:ud v:nameU="msvShapeCategories" v:prompt="" v:val="VT4(Icon)"/>
+					<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
+				</v:userDefs>
+				<path d="M38.4 72.62 A38.3972 37.7925 -180 0 0 0 110.41 A38.3957 37.791 -180 0 0 38.4 148.2 A38.3942 37.7895 -180
+							 0 0 76.79 110.41 A38.3957 37.791 -180 0 0 38.4 72.62 ZM39.59 143.42 L39.59 142.19 L39.59 128.13 L52.57
+							 128.13 L51.74 129.82 A43.3929 42.7095 0 0 1 43.37 141.47 L42.09 142.63 L41.28 143.34 L39.59 143.42 ZM40.85
+							 77.47 L41.59 78.12 A43.4686 42.7841 0 0 1 51.46 90.99 L52.33 92.7 L39.59 92.7 L39.59 77.4 L40.85 77.47
+							 ZM66.72 92.7 L54.95 92.7 L54.63 91.99 A46.0446 45.3195 -180 0 0 46.31 79.36 L45.04 78 A33.6654 33.1352
+							 0 0 1 66.72 92.7 ZM39.59 109.25 L39.59 95.06 L53.29 95.06 L53.57 95.85 A45.1523 44.4412 0 0 1 56.06
+							 108 L56.13 109.25 L39.59 109.25 L39.59 109.25 ZM56.16 111.61 L56.1 112.85 A44.8818 44.175 0 0 1 53.75
+							 124.96 L53.47 125.77 L39.59 125.77 L39.59 111.61 L56.16 111.61 ZM46.68 141.42 A45.7909 45.0698 -180
+							 0 0 54.79 128.85 L55.1 128.13 L66.72 128.13 A33.6642 33.134 0 0 1 45.49 142.72 L46.68 141.42 ZM56.03
+							 125.77 L56.51 124.24 A47.3877 46.6414 -180 0 0 58.52 112.74 L58.57 111.61 L71.93 111.61 A33.3755 32.8499
+							 0 0 1 68.12 125.77 L56.03 125.77 ZM58.56 109.25 L58.5 108.13 A47.6449 46.8946 -180 0 0 56.39 96.6 L55.9
+							 95.06 L68.13 95.06 A33.323 32.7982 0 0 1 71.93 109.25 L58.56 109.25 ZM37.19 79.11 L37.19 92.7 L24.48
+							 92.7 L25.34 90.99 A43.5898 42.9034 0 0 1 33.54 79.71 L33.56 79.69 L33.54 79.71 L34.68 78.68 L36.07 77.46
+							 L37.18 77.4 L37.19 79.11 ZM31.89 77.98 L30.64 79.31 A45.9153 45.1922 -180 0 0 22.28 91.99 L21.96 92.7
+							 L10.07 92.7 A33.6512 33.1213 0 0 1 31.89 77.98 ZM21.01 95.06 L20.52 96.6 A47.3789 46.6328 -180 0 0 18.41
+							 108.13 L18.35 109.25 L4.86 109.25 A33.3564 32.8311 0 0 1 8.67 95.06 L21.01 95.06 ZM4.86 111.61 L18.34
+							 111.61 L18.39 112.74 A47.1014 46.3596 -180 0 0 20.4 124.24 L20.88 125.77 L8.67 125.77 A33.3734 32.8479
+							 0 0 1 4.86 111.61 ZM21.8 128.13 L22.11 128.85 A45.838 45.1161 -180 0 0 30.26 141.46 L31.46 142.77 A33.6713
+							 33.1411 0 0 1 10.07 128.13 L21.8 128.13 L21.8 128.13 ZM23.21 124.97 A45.1028 44.3925 0 0 1 20.83 112.85
+							 L20.76 111.61 L37.19 111.61 L37.19 125.77 L23.49 125.77 L23.21 124.97 ZM20.75 109.25 L20.82 108 A44.7932
+							 44.0878 0 0 1 23.29 95.85 L23.57 95.06 L37.19 95.06 L37.19 109.25 L20.75 109.25 ZM35.63 143.34 L35.18
+							 142.94 A43.6709 42.9832 0 0 1 25.27 129.82 L24.43 128.12 L37.18 128.12 L37.18 143.42 L35.63 143.34 Z"
+						class="st2"/>
+			</g>
+			<g id="shape11-6" v:mID="11" v:groupContext="shape" transform="translate(36.3185,-11.9923)">
+				<title>Лист.11</title>
+				<desc>ПРОЕКТЫ</desc>
+				<v:textBlock v:margins="rect(4,4,4,4)" v:tabSpace="42.5197"/>
+				<v:textRect cx="47.6104" cy="136.319" width="95.23" height="23.7692"/>
+				<rect x="0" y="124.434" width="95.2209" height="23.7692" class="st3"/>
+				<text x="18.33" y="140.52" class="st4" v:langID="1049"><v:paragraph v:horizAlign="1"/><v:tabList/>ПРОЕКТЫ</text>			</g>
+		</g>
+	</g>
+</svg>

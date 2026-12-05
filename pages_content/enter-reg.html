@@ -1,0 +1,366 @@
+﻿<div class="content-frame">
+    <div class="auth-container">
+        <!-- Левая колонка - Вход -->
+        <div class="auth-section">
+            <h2 class="auth-title">Вход для зарегистрированного Участника</h2>
+            
+            <div class="form-group">
+                <label class="form-label">Псевдоним, E-mail, телефон</label>
+                <input type="text" id="login-field" class="form-input" 
+                       placeholder="Введите псевдоним, email или телефон" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Пароль</label>
+                <input type="password" id="login-password" class="form-input" 
+                       placeholder="Введите пароль" required>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <a href="#" class="forgot-link">Не помню пароль</a>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rememberMeCheckbox" class="checkbox-input">
+                    <label for="rememberMeCheckbox" class="checkbox-label">Оставаться в системе</label>
+                </div>
+            </div>
+            
+            <button id="loginButton" class="svg-button" data-auth-action="login">
+                <img src="/images/Enter.svg" alt="Войти" class="button-svg" onerror="this.src='data:image/svg+xml,%3Csvg width=\'200\' height=\'50\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Crect width=\'200\' height=\'50\' fill=\'%23A8E40A\'/%3E%3Ctext x=\'100\' y=\'30\' fill=\'%23001C33\' text-anchor=\'middle\' font-size=\'16\'%3E%D0%92%D0%9E%D0%99%D0%A2%D0%98%3C/text%3E%3C/svg%3E'">
+            </button>
+        </div>
+        
+        <!-- Правая колонка - Регистрация -->
+        <div class="auth-section">
+            <h2 class="auth-title">Регистрация нового Участника</h2>
+            
+            <div class="form-group">
+                <label class="form-label">Тип участника *</label>
+                <div class="select-wrapper">
+                    <select class="gender-select" id="regTypeSelect">
+                        <option value="person">Человек</option>
+                        <option value="organization">Организация</option>
+                        <option value="community">Сообщество</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Псевдоним *</label>
+                <input type="text" id="reg-nickname" class="form-input" 
+                       placeholder="Придумайте псевдоним" maxlength="12" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">E-mail *</label>
+                <input type="email" id="reg-email" class="form-input" 
+                       placeholder="example@mail.ru" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Код из e-mail *</label>
+                <input type="text" id="reg-email-code" class="form-input" 
+                       placeholder="Введите код подтверждения из письма" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Населенный пункт *</label>
+                <select id="reg-locality" class="form-input" required>
+                    <option value="">Выберите населенный пункт</option>
+                    <option value="Москва">Москва</option>
+                    <option value="Санкт-Петербург">Санкт-Петербург</option>
+                    <option value="Улан-Удэ">Улан-Удэ</option>
+                    <option value="Казань">Казань</option>
+                    <option value="Новосибирск">Новосибирск</option>
+                    <option value="Екатеринбург">Екатеринбург</option>
+                    <option value="Нижний Новгород">Нижний Новгород</option>
+                    <option value="Красноярск">Красноярск</option>
+                    <option value="Владивосток">Владивосток</option>
+                </select>
+            </div>
+            
+            <div id="dynamicFields">
+                <div class="form-group">
+                    <label class="form-label">Пол</label>
+                    <div class="select-wrapper">
+                        <select class="gender-select" id="regGender">
+                            <option value="">Не указан</option>
+                            <option value="male">Мужской</option>
+                            <option value="female">Женский</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Ввести пароль *</label>
+                <input type="password" id="reg-password" class="form-input" 
+                       placeholder="Не менее 6 символов" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Повторить пароль *</label>
+                <input type="password" id="reg-confirm-password" class="form-input" 
+                       placeholder="Повторите пароль" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Телефон</label>
+                <input type="tel" id="regPhone" class="form-input" 
+                       placeholder="+7 (XXX) XXX-XX-XX">
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="regAgreementCheckbox" class="checkbox-input">
+                <label for="regAgreementCheckbox" class="checkbox-label">
+                    С <a href="/agreement" target="_blank" class="agreement-link">Условиями</a> регистрации согласен
+                </label>
+            </div>
+            
+            <button id="regButton" class="svg-button" data-auth-action="register">
+                <img src="/images/reg.svg" alt="Зарегистрироваться" class="button-svg" onerror="this.src='data:image/svg+xml,%3Csvg width=\'200\' height=\'50\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Crect width=\'200\' height=\'50\' fill=\'%23A8E40A\'/%3E%3Ctext x=\'100\' y=\'30\' fill=\'%23001C33\' text-anchor=\'middle\' font-size=\'16\'%3E%D0%97%D0%90%D0%A0%D0%95%D0%93%D0%98%D0%A1%D0%A2%D0%A0%D0%98%D0%A0%D0%9E%D0%92%D0%90%D0%A2%D0%AC%D0%A1%D0%AF%3C/text%3E%3C/svg%3E'">
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Предотвращаем конфликт с auth-fixed.js
+(function() {
+    // Отключаем стандартные обработчики auth-fixed.js
+    if (window.stopAuthHandlers) {
+        window.stopAuthHandlers();
+    }
+    
+    // Устанавливаем флаг, что мы используем свои обработчики
+    window.customAuthHandlers = true;
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🔧 Инициализация кастомных обработчиков...');
+        
+        // Функция для входа
+        function handleLogin() {
+            const login = document.getElementById('login-field')?.value || '';
+            const password = document.getElementById('login-password')?.value || '';
+            
+            if (!login || !password) {
+                alert('Заполните все поля');
+                return;
+            }
+            
+            console.log('📡 Отправка запроса на вход...');
+            
+            fetch('/api/v1/auth/login.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ login: login, password: password })
+            })
+            .then(response => response.text())
+            .then(text => {
+                console.log('Ответ сервера:', text);
+                try {
+                    const data = JSON.parse(text);
+                    if (data.success) {
+                        localStorage.setItem('auth_token', data.token);
+                        localStorage.setItem('user_data', JSON.stringify(data.user));
+                        alert('Вход выполнен успешно!');
+                        window.location.href = '/';
+                    } else {
+                        alert(data.message || 'Ошибка входа');
+                    }
+                } catch (e) {
+                    console.error('Ошибка парсинга JSON:', e);
+                    alert('Ошибка ответа сервера');
+                }
+            })
+            .catch(err => {
+                console.error('Ошибка запроса:', err);
+                alert('Ошибка соединения с сервером: ' + err.message);
+            });
+        }
+        
+        // Функция для регистрации
+        function handleRegister() {
+            const nickname = document.getElementById('reg-nickname')?.value || '';
+            const email = document.getElementById('reg-email')?.value || '';
+            const emailCode = document.getElementById('reg-email-code')?.value || '';
+            const locality = document.getElementById('reg-locality')?.value || '';
+            const password = document.getElementById('reg-password')?.value || '';
+            const confirmPassword = document.getElementById('reg-confirm-password')?.value || '';
+            const phone = document.getElementById('regPhone')?.value || '';
+            const agreement = document.getElementById('regAgreementCheckbox')?.checked || false;
+            const typeSelect = document.getElementById('regTypeSelect');
+            const type = typeSelect ? typeSelect.value : 'person';
+            const genderSelect = document.getElementById('regGender');
+            const gender = genderSelect ? genderSelect.value : '';
+            
+            if (!nickname) {
+                alert('Введите псевдоним');
+                return;
+            }
+            
+            if (!email) {
+                alert('Введите E-mail');
+                return;
+            }
+            
+            if (!emailCode) {
+                alert('Введите код подтверждения из письма');
+                return;
+            }
+            
+            if (!locality) {
+                alert('Выберите населенный пункт');
+                return;
+            }
+            
+            if (!password) {
+                alert('Введите пароль');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Пароли не совпадают');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Пароль должен быть не менее 6 символов');
+                return;
+            }
+            
+            if (!agreement) {
+                alert('Необходимо согласиться с условиями регистрации');
+                return;
+            }
+            
+            if (emailCode !== '123456') {
+                alert('Неверный код подтверждения. Для теста используйте код: 123456');
+                return;
+            }
+            
+            console.log('📡 Отправка запроса на регистрацию...');
+            
+            fetch('/api/v1/auth/register.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    nickname: nickname, 
+                    email: email, 
+                    password: password,
+                    phone: phone,
+                    locality: locality,
+                    type: type,
+                    gender: gender
+                })
+            })
+            .then(response => response.text())
+            .then(text => {
+                console.log('Ответ сервера:', text);
+                try {
+                    const data = JSON.parse(text);
+                    if (data.success) {
+                        localStorage.setItem('auth_token', data.token);
+                        localStorage.setItem('user_data', JSON.stringify(data.user));
+                        alert('Регистрация успешна! Добро пожаловать!');
+                        window.location.href = '/';
+                    } else {
+                        alert(data.message || 'Ошибка регистрации');
+                    }
+                } catch (e) {
+                    console.error('Ошибка парсинга JSON:', e);
+                    alert('Ошибка ответа сервера');
+                }
+            })
+            .catch(err => {
+                console.error('Ошибка запроса:', err);
+                alert('Ошибка соединения с сервером: ' + err.message);
+            });
+        }
+        
+        // Назначаем обработчики
+        const loginBtn = document.getElementById('loginButton');
+        const regBtn = document.getElementById('regButton');
+        
+        if (loginBtn) {
+            // Удаляем старые обработчики
+            const newLoginBtn = loginBtn.cloneNode(true);
+            loginBtn.parentNode.replaceChild(newLoginBtn, loginBtn);
+            newLoginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                handleLogin();
+            });
+            console.log('✓ Кнопка входа настроена');
+        }
+        
+        if (regBtn) {
+            const newRegBtn = regBtn.cloneNode(true);
+            regBtn.parentNode.replaceChild(newRegBtn, regBtn);
+            newRegBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                handleRegister();
+            });
+            console.log('✓ Кнопка регистрации настроена');
+        }
+        
+        // Динамические поля
+        const typeSelect = document.getElementById('regTypeSelect');
+        if (typeSelect) {
+            typeSelect.addEventListener('change', function() {
+                const type = this.value;
+                const dynamicFields = document.getElementById('dynamicFields');
+                if (!dynamicFields) return;
+                
+                if (type === 'person') {
+                    dynamicFields.innerHTML = `
+                        <div class="form-group">
+                            <label class="form-label">Пол</label>
+                            <div class="select-wrapper">
+                                <select class="gender-select" id="regGender">
+                                    <option value="">Не указан</option>
+                                    <option value="male">Мужской</option>
+                                    <option value="female">Женский</option>
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                } else if (type === 'organization') {
+                    dynamicFields.innerHTML = `
+                        <div class="form-group">
+                            <label class="form-label">Название организации *</label>
+                            <input type="text" class="form-input" id="regOrganizationName" placeholder="Введите полное наименование организации">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ИНН *</label>
+                            <input type="text" class="form-input" id="regINN" placeholder="Введите ИНН">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ОГРН *</label>
+                            <input type="text" class="form-input" id="regOGRN" placeholder="Введите ОГРН">
+                        </div>
+                    `;
+                } else if (type === 'community') {
+                    dynamicFields.innerHTML = `
+                        <div class="form-group">
+                            <label class="form-label">Название сообщества *</label>
+                            <input type="text" class="form-input" id="regCommunityName" placeholder="Введите название сообщества">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Сайт сообщества</label>
+                            <input type="url" class="form-input" id="regCommunitySite" placeholder="https://...">
+                        </div>
+                    `;
+                }
+            });
+        }
+        
+        const emailCodeInput = document.getElementById('reg-email-code');
+        if (emailCodeInput) {
+            emailCodeInput.value = '123456';
+        }
+        
+        console.log('✅ Кастомные обработчики готовы');
+    });
+})();
+</script>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Создано Microsoft Visio, экспорт SVG IdeaFrame.svg Страница-1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events"
+		xmlns:v="http://schemas.microsoft.com/visio/2003/SVGExtensions/" width="1.65469in" height="0.217446in"
+		viewBox="0 0 119.138 15.6561" xml:space="preserve" color-interpolation-filters="sRGB" class="st2">
+	<v:documentProperties v:langID="1049" v:metric="true" v:viewMarkup="false"/>
+
+	<style type="text/css">
+	<![CDATA[
+		.st1 {stroke:#5b9bd5;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+		.st2 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+	]]>
+	</style>
+
+	<g v:mID="0" v:index="1" v:groupContext="foregroundPage">
+		<title>Страница-1</title>
+		<v:pageProperties v:drawingScale="0.0393701" v:pageScale="0.0393701" v:drawingUnits="24" v:shadowOffsetX="8.50394"
+				v:shadowOffsetY="-8.50394"/>
+		<g id="group4-1" transform="translate(0.75,-0.75)" v:mID="4" v:groupContext="group">
+			<title>Лист.4</title>
+			<g id="shape5-2" v:mID="5" v:groupContext="shape" transform="translate(8.79297E-14,-4.04461)">
+				<title>Лист.5</title>
+				<path d="M38.23 15.66 L114.8 15.66 A2.83465 2.83465 -180 0 0 117.64 12.82 L117.64 8.38 A2.83465 2.83465 -180 0 0
+							 114.8 5.54 L2.83 5.54 A2.83465 2.83465 -180 0 0 -0 8.38 L0 12.82 A2.83465 2.83465 -180 0 0 2.83 15.66
+							 L23.53 15.66" class="st1"/>
+			</g>
+			<g id="shape6-5" v:mID="6" v:groupContext="shape" transform="translate(36.1901,20.8188) rotate(126.022)">
+				<title>Лист.6</title>
+				<path d="M0 15.66 L5 15.66" class="st1"/>
+			</g>
+			<g id="group7-8" transform="translate(20.5866,-4.85648E-08)" v:mID="7" v:groupContext="group">
+				<title>Лист.7</title>
+				<g id="shape8-9" v:mID="8" v:groupContext="shape" transform="translate(21.1435,26.8719) rotate(167.09)">
+					<title>Лист.8</title>
+					<path d="M0 15.66 L18.1 15.66" class="st1"/>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

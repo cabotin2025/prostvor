@@ -1,0 +1,33 @@
+00_schema_setup.sql           - Расширения, домены, ENUM типы
+01_tables_core.sql            - Базовые справочники и фундаментальные таблицы
+02_tables_entities.sql        - Основные сущности (акторы, проекты, события)
+03_tables_universal_links.sql - Универсальная система связей
+04_tables_resources.sql       - Ресурсы (материальные, финансовые, локации)
+05_tables_needs.sql           - Единая система потребностей
+06_tables_finance.sql         - Финансовая подсистема (счета, транзакции)
+07_tables_fundraising.sql     - Фандрайзинг (кампании, пожертвования)
+08_tables_elections.sql       - Система выборов и статусов
+09_tables_queue.sql           - Асинхронная очередь задач
+10_tables_calendar.sql        - Календарь и планирование
+11_indexes.sql                - Все индексы (включая специализированные)
+12_functions_core.sql         - Базовые функции (генерация, валидация)
+13_functions_business.sql     - Бизнес-логика (потребности, запросы)
+14_functions_finance.sql      - Финансовые функции (транзакции)
+15_functions_elections.sql    - Функции выборов
+16_triggers.sql               - Триггеры (только лёгкие операции)
+17_views.sql                  - Представления для отчётов
+18_permissions.sql            - Централизованная система прав
+19_maintenance.sql            - Процедуры обслуживания (партиции, ротация)
+
+
+seed/
+00_seed_core.sql - базовые справочники (валюты, типы сущностей)
+01_seed_reference.sql - справочники основной логики
+02_seed_geography.sql - географические данные
+03_seed_directions.sql - творческие направления
+04_seed_functions.sql - функции/компетенции
+05_seed_directions_functions.sql - связи направлений и функций
+06_seed_matresource_types.sql - типы материальных ресурсов
+07_seed_accounts.sql - финансовые справочники
+08_seed_elections.sql - справочники выборов
+09_seed_system.sql - системные и тестовые данные

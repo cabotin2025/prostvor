@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{TITLE} - PROSTVOR</title>
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/user-display.css">
+    <link rel="stylesheet" href="/css/communications-icons.css">
+    <link rel="stylesheet" href="/css/panels.css">
+    <link rel="stylesheet" href="/css/calendar.css">
+    <link rel="stylesheet" href="/css/tasks.css">
+    <link rel="stylesheet" href="/css/projects.css">
+    <link rel="stylesheet" href="/css/bookmarks.css">
+    <link rel="stylesheet" href="/css/resources.css">
+    <link rel="stylesheet" href="/css/ideas.css">
+</head>
+<body>
+    <header class="header">
+        <!-- Боковые выпадающие вкладки (будут показаны только авторизованным) -->
+        <div id="sidebarPanels" class="sidebar-panels" style="display: none;">
+            <div class="sidebar-panels-left">
+                <!-- Мой календарь -->
+                <div class="sidebar-panel" data-panel="calendar">
+                    <div class="panel-label" data-panel="calendar" data-count="0" 
+                         role="button" aria-label="Мой календарь" tabindex="0">
+                        Мой календарь
+                    </div>
+                    <div class="panel-content" data-panel="calendar">  
+                        <div class="panel-body" id="calendarPanelBody">
+                            <div class="calendar-placeholder">
+                                <p style="text-align: center; color: #ccc; padding: 20px;">
+                                    Календарь загружается...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Мои задачи -->
+                <div class="sidebar-panel" data-panel="tasks">
+                    <div class="panel-label" data-panel="tasks" data-count="0"
+                         role="button" aria-label="Мои задачи" tabindex="0">
+                        Мои задачи
+                    </div>
+                    <div class="panel-content" data-panel="tasks">
+                        <div class="panel-body">
+                            <div class="tasks-container-updated">
+                                <div class="tasks-columns-updated">
+                                    <div class="tasks-column-updated" data-column="Планируется">
+                                        <div class="column-header-updated">
+                                            <h4>Планируется</h4>
+                                            <span class="task-count-updated">0</span>
+                                        </div>
+                                        <div class="tasks-list-updated" data-column="Планируется"></div>
+                                        <div class="add-task-area" data-column="Планируется"></div>
+                                    </div>
+                                    <div class="tasks-column-updated" data-column="В работе">
+                                        <div class="column-header-updated">
+                                            <h4>В работе</h4>
+                                            <span class="task-count-updated">0</span>
+                                        </div>
+                                        <div class="tasks-list-updated" data-column="В работе"></div>
+                                    </div>
+                                    <div class="tasks-column-updated" data-column="Приостановлено">
+                                        <div class="column-header-updated">
+                                            <h4>Приостановлено</h4>
+                                            <span class="task-count-updated">0</span>
+                                        </div>
+                                        <div class="tasks-list-updated" data-column="Приостановлено"></div>
+                                    </div>
+                                    <div class="tasks-column-updated" data-column="Завершено">
+                                        <div class="column-header-updated">
+                                            <h4>Завершено</h4>
+                                            <span class="task-count-updated">0</span>
+                                        </div>
+                                        <div class="tasks-list-updated" data-column="Завершено"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- Уведомления -->
+                <div class="sidebar-panel" data-panel="notifications">
+                    <div class="panel-label" data-panel="notifications" data-count="0"
+                         role="button" aria-label="Уведомления" tabindex="0">
+                        Уведомления
+                    </div>
+                    <div class="panel-content" data-panel="notifications">
+                        <div class="panel-body">
+                            <div class="notifications-placeholder">
+                                <p style="text-align: center; color: #ccc; padding: 20px;">
+                                    Уведомления появятся здесь
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-panels-right">
+                <!-- Сообщения -->
+                <div class="sidebar-panel" data-panel="messages">
+                    <div class="panel-label" data-panel="messages" data-count="0"
+                         role="button" aria-label="Сообщения" tabindex="0">
+                        Сообщения
+                    </div>
+                    <div class="panel-content" data-panel="messages">
+                        <div class="panel-body">
+                            <div class="messages-placeholder">
+                                <p style="text-align: center; color: #ccc; padding: 20px;">
+                                    Сообщения появятся здесь
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Беседы в проектах -->
+                <div class="sidebar-panel" data-panel="conversations">
+                    <div class="panel-label" data-panel="conversations" data-count="0"
+                         role="button" aria-label="Беседы в проектах" tabindex="0">
+                        Беседы в проектах
+                    </div>
+                    <div class="panel-content" data-panel="conversations">
+                        <div class="panel-body">
+                            <div class="conversations-placeholder">
+                                <p style="text-align: center; color: #ccc; padding: 20px;">
+                                    Беседы появятся здесь
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Обсуждения в темах -->
+                <div class="sidebar-panel" data-panel="themes">
+                    <div class="panel-label" data-panel="themes" data-count="0"
+                         role="button" aria-label="Обсуждения в темах" tabindex="0">
+                        Обсуждения в темах
+                    </div>
+                    <div class="panel-content" data-panel="themes">
+                        <div class="panel-body">
+                            <div class="themes-placeholder">
+                                <p style="text-align: center; color: #ccc; padding: 20px;">
+                                    Обсуждения появятся здесь
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-top">
+            <div class="logo-section">
+                <div>
+                    <img src="/images/logo.svg" alt="PROSTVOR" class="logo">
+                    <div class="city-selector">
+                        <div class="city-name" id="cityName">Улан-Удэ</div>
+                        <div class="city-dropdown" id="cityDropdown"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="nav-container" aria-label="Основная навигация">
+                <div class="active-indicator" id="activeIndicator"></div>
+                <ul class="nav-menu">
+                    {NAV_ITEMS}
+                </ul>
+            </nav>
+            
+            <div class="header-buttons">
+                <button class="header-button help-button">
+                    <img src="/images/HelpProstvor.svg" alt="Поддержать PROSTVOR" class="help-button-img">
+                </button>
+                <button class="header-button enter-button" id="enterRegisterButton">
+                    <img src="/images/enter-reg.svg" alt="Войти/Зарегистрироваться" class="enter-button-img">
+                </button>
+            </div>
+        </div>
+        
+        <!-- Блок коммуникаций (будет показан только авторизованным) -->
+        <div class="header-communications" id="communicationsBlock" style="display: none;">
+            <div class="communication-block-left">
+                <div class="communication-icons-container">
+                    <button class="comm-icon-button" data-type="favorite">
+                        <img src="/images/FavoriteIcon.svg" alt="Избранное">
+                        <span class="comm-icon-text">добавить в избранное</span>
+                    </button>
+                    <button class="comm-icon-button" data-type="note">
+                        <img src="/images/NoteIcon.svg" alt="Заметки">
+                        <span class="comm-icon-text">добавить заметку</span>
+                    </button>
+                    <button class="comm-icon-button" data-type="message">
+                        <img src="/images/MessIcon.svg" alt="Сообщения">
+                        <span class="comm-icon-text">отправить сообщение</span>
+                    </button>
+                    <button class="comm-icon-button" data-type="smile">
+                        <img src="/images/SmileIcon.svg" alt="Оценка">
+                        <span class="comm-icon-text">положительная оценка</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="communication-block-right">
+                <div class="comm-right-icon" data-type="favorite">
+                    <img src="/images/FavoriteIcon.svg" alt="Избранное">
+                    <span class="comm-counter">0</span>
+                </div>
+                <div class="comm-right-icon" data-type="note">
+                    <img src="/images/NoteIcon.svg" alt="Заметки">
+                    <span class="comm-counter">0</span>
+                </div>
+                <div class="comm-right-icon" data-type="bookmark">
+                    <img src="/images/BookmarkIcon.svg" alt="Закладки">
+                    <span class="comm-counter">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        {CONTENT}
+    </main>
+
+    <div id="notification" class="notification"></div>
+    <div id="preloader" class="preloader" style="display: none;">
+        <div class="preloader-spinner"></div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

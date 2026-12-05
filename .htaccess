@@ -1,0 +1,17 @@
+﻿RewriteEngine On
+
+# API роутинг
+RewriteCond %{REQUEST_URI} ^/api/
+RewriteRule ^api/(.*)$ api/$1.php [QSA,L]
+
+# Статические файлы
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# HTML страницы
+RewriteCond %{REQUEST_URI} !^/pages/
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteRule ^(.*)\.html$ pages/$1.html [L]
+
+# Главная страница
+RewriteRule ^$ pages/index.html [L]

@@ -1,0 +1,188 @@
+﻿/* Стили для кнопки пользователя */
+
+.user-display-button {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    min-width: auto !important;
+}
+
+.user-display-button-content {
+    background: #595959;
+    border: 3px solid var(--user-color-frame, #FF6B6B);
+    border-radius: 12px;
+    padding: 1px 1px;
+    min-width: 110px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 40px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+}
+
+.user-display-button-content:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.user-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.user-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.user-info {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.user-nickname {
+    font-size: 12px;
+    font-weight: bold;
+    color: beige;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-decoration: underline;
+}
+
+.user-status {
+    font-size: 10px;
+    color: gold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Статус с цветными кружочками */
+.user-status-with-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.status-badge {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-badge.purple {
+    background-color: #9C27B0; /* фиолетовый для глобального руководителя */
+    box-shadow: 0 0 5px #9C27B0;
+}
+
+.status-badge.yellow {
+    background-color: #FFC107; /* желтый для регионального руководителя */
+    box-shadow: 0 0 5px #FFC107;
+}
+
+/* Ссылка выхода */
+.logout-link {
+    color: #00B0F0;
+    text-decoration: none;
+    font-size: 12px;
+    padding: 0px 0px;
+    transition: all 0.3s;
+    text-align: center;
+    width: 100%;
+    margin-top: 5px;
+    margin-right: 10px;
+}
+
+.logout-link:hover {
+    background: none;
+    text-decoration: underline;
+}
+
+/* Кнопка выхода под значком пользователя */
+.logout-button-under {
+    display: block;
+    padding: 4px 8px;
+    background: none;
+    color: #00B0F0;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    min-width: 60px;
+    text-align: center;
+    font-family: inherit;
+    border: none;
+}
+
+.logout-button-under:hover {
+    color: #0090f0;
+    transform: translateY(-1px);
+    text-decoration: underline;
+}
+
+.logout-button-under:active {
+    background: none;
+    transform: translateY(0);
+}
+
+.logout-button-under:focus {
+    outline: none;
+}
+
+/* Скрытие кнопки входа при наличии user-display */
+.user-display-container.active ~ .enter-button {
+    display: none;
+}
+
+.user-display-container.active {
+    display: flex;
+}
+
+.enter-button {
+    display: block;
+}
+
+/* Контейнер для пользователя с кнопкой "Выйти" */
+.user-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-right: 10px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .user-container {
+        margin-right: 5px;
+        gap: 3px;
+    }
+    
+    .logout-button-under {
+        padding: 3px 6px;
+        font-size: 10px;
+        min-width: 55px;
+    }
+}
+
+/* Темная тема */
+@media (prefers-color-scheme: dark) {
+    .logout-button-under {
+        background: none;
+        color: #00B0F0;
+    }
+    
+    .logout-button-under:hover {
+        background: none;
+        color: #00B0F0;
+    }
+}

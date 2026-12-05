@@ -1,0 +1,484 @@
+﻿<!-- Заголовок над рамкой -->
+<h1 class="page-title">
+    <img src="/images/HexP.svg" alt="Проекты" class="page-title-icon" style="width: 25px; height: 25px;">
+    Проекты
+</h1>
+<div class="content-frame">
+    <div class="projects-container">
+        <!-- Левая половина -->
+        <div class="projects-left">
+            <!-- Блок поиска -->
+            <div class="search-section">
+                <div class="search-row">
+                    <div class="search-input-container">
+                        <input type="text" 
+                               id="projectNameSearch" 
+                               class="search-input" 
+                               placeholder="Поиск по названию проекта">
+                        <button id="searchButton" class="search-button" aria-label="Найти">
+                            <img src="/images/Magnifier.svg" alt="Поиск">
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="search-filters">
+                    <div class="direction-search">
+                        <input type="text" 
+                               id="directionSearch" 
+                               class="filter-input" 
+                               placeholder="Творческое направление">
+                    </div>
+                    <div class="date-search">
+                        <div class="date-input-group">
+                            <span class="date-label">год</span>
+                            <input type="text" 
+                                   id="yearSearch" 
+                                   class="date-input" 
+                                   placeholder="ГГГГ" 
+                                   maxlength="4">
+                        </div>
+                        <div class="date-input-group">
+                            <span class="date-label">месяц</span>
+                            <input type="text" 
+                                   id="monthSearch" 
+                                   class="date-input" 
+                                   placeholder="ММ">
+                        </div>
+                        <div class="date-input-group">
+                            <span class="date-label">день</span>
+                            <input type="text" 
+                                   id="daySearch" 
+                                   class="date-input" 
+                                   placeholder="ДД" 
+                                   maxlength="2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="search-row" style="margin-top: 15px;">
+                <div class="search-input-container">
+                    <input type="text"
+                        id="keywordSearch"
+                        class="search-input"
+                        placeholder=" ">
+                    <label class="search-label">ключевые слова</label>
+                </div>
+            </div>
+
+            <div class="projects-list" id="projectsList">
+                <div style="text-align: center; padding: 20px; color: #ccc;">
+                    Загрузка проектов...
+                </div>
+            </div>
+            
+            <div class="create-project-container">
+                <a href="#" class="create-project-link" id="createProjectBtn">
+                    <img src="/images/hexagon_projects.svg" alt="+" class="hex-icon">
+                    Создать новый Проект
+                </a>
+            </div>
+        </div>
+        
+        <div class="split-line"></div>
+        
+        <div class="projects-right">
+            <div class="project-details" id="projectDetails">
+                <div class="project-header">
+                    <div id="projectManager" class="user-display" style="display: none;"></div>
+                    <h2 id="projectTitle" class="project-title">Выберите проект</h2>
+                </div>
+                
+                <div class="project-info">
+                    <div class="info-row">
+                        <span class="info-label">Направление Проекта:</span>
+                        <span id="projectDirection" class="info-value">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Статус Проекта:</span>
+                        <span id="projectStatus" class="info-value">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Тип Проекта:</span>
+                        <span id="projectType" class="info-value">—</span>
+                    </div>
+                </div>
+                
+                <div class="project-description-box">
+                    <h3 id="projectFullName" class="project-full-name"></h3>
+                    <p id="projectDescription" class="project-description">Выберите проект из списка слева, чтобы увидеть подробную информацию</p>
+                </div>
+                
+                <div class="requirements-section">
+                    <div class="requirements-column">
+                        <div class="requirements-header">
+                            <h4>Требуемые функции</h4>
+                        </div>
+                        <ul id="requiredFunctionsList" class="requirements-list">
+                            <li>Выберите проект</li>
+                        </ul>
+                    </div>
+                    <div class="requirements-column">
+                        <div class="requirements-header">
+                            <h4>Требуемые ресурсы</h4>
+                        </div>
+                        <ul id="requiredResourcesList" class="requirements-list">
+                            <li>Выберите проект</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="support-section">
+                    <div class="support-header">
+                        <h4>Поддержка Проекта</h4>
+                    </div>
+                    <div class="support-content">
+                        <div class="funds-info">
+                            <div class="funds-item">
+                                <span class="funds-label">Необходимые средства:</span>
+                                <span id="requiredFunds" class="funds-amount required">0 ₽</span>
+                            </div>
+                        </div>
+                        
+                        <button class="support-project-button" id="supportProjectBtn">
+                            <img src="/images/HelpProject.svg" alt="Поддержать Проект">
+                        </button>
+                        
+                        <div class="funds-info">
+                            <div class="funds-item">
+                                <span class="funds-label">Собранные средства:</span>
+                                <span id="collectedFunds" class="funds-amount collected">0 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Форма поддержки проекта -->
+<div id="supportForm" class="support-form-modal">
+    <div class="support-form-content">
+        <button class="close-form">&times;</button>
+        <h3>Поддержка Проекта</h3>
+        
+        <form id="donationForm">
+            <div class="form-group">
+                <label for="donationProjectName">Название проекта:</label>
+                <input type="text" id="donationProjectName" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label for="donationAmount">Сумма поддержки:</label>
+                <input type="text" id="donationAmount" placeholder="000 000,00 рублей">
+            </div>
+            
+            <div class="form-group">
+                <label for="cardNumber">Номер банковской карты:</label>
+                <input type="text" id="cardNumber" placeholder="XXXX XXXX XXXX XXXX">
+            </div>
+            
+            <div class="form-group">
+                <label for="donationPurpose">Назначение платежа:</label>
+                <textarea id="donationPurpose" readonly></textarea>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="submit-donation">Поддержать</button>
+                <a href="#" class="invoice-link">Получить счёт</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Страница проектов загружена');
+    
+    let currentProjectId = null;
+    let projectsList = [];
+    
+    // Статусы проектов для отображения
+    const statusMap = {
+        'initiation': 'Инициирован',
+        'formation': 'Формирование',
+        'in_progres': 'В работе',
+        'suspended': 'Приостановлен',
+        'completed': 'Завершен',
+        'archived': 'Архивирован'
+    };
+    
+    function getStatusText(status) {
+        return statusMap[status] || status || '—';
+    }
+    
+    // Загрузка списка проектов
+    async function loadProjects(search = '', direction = '', keyword = '') {
+            console.log('Загрузка проектов...', {search, direction, keyword});
+            
+            const projectsListElement = document.getElementById('projectsList');
+            projectsListElement.innerHTML = '<div style="text-align: center; padding: 20px; color: #ccc;">Загрузка проектов...</div>';
+            
+            try {
+                let url = '/api/v1/projects/index.php?limit=50';
+                if (search) url += `&search=${encodeURIComponent(search)}`;
+                if (direction) url += `&direction=${encodeURIComponent(direction)}`;
+                if (keyword) url += `&keywords=${encodeURIComponent(keyword)}`;  // Добавлено
+                
+                console.log('Запрос:', url);
+                const response = await fetch(url);
+                const data = await response.json();
+                console.log('Ответ API:', data);
+            
+            if (data.success && data.data && data.data.length > 0) {
+                projectsList = data.data;
+                projectsListElement.innerHTML = '';
+                
+                projectsList.forEach(project => {
+                    const projectItem = document.createElement('div');
+                    projectItem.className = 'project-item';
+                    projectItem.dataset.projectId = project.id;
+                    projectItem.innerHTML = `
+                        <div class="project-name">${escapeHtml(project.title)}</div>
+                        <div style="font-size: 10px; color: #A5BA3B; margin-top: 4px;">
+                            ${escapeHtml(project.direction_name || 'Без направления')}
+                        </div>
+                        <div style="font-size: 10px; color: #ccc; margin-top: 2px;">
+                            ${getStatusText(project.project_status)}
+                        </div>
+                    `;
+                    projectItem.addEventListener('click', () => loadProjectDetails(project.id));
+                    projectsListElement.appendChild(projectItem);
+                });
+                
+                // Загружаем первый проект по умолчанию
+                if (projectsList.length > 0 && !currentProjectId) {
+                    console.log('Загружаем первый проект:', projectsList[0].id);
+                    loadProjectDetails(projectsList[0].id);
+                }
+            } else {
+                console.log('Проекты не найдены');
+                projectsListElement.innerHTML = '<div style="text-align: center; padding: 20px; color: #ccc;">Проекты не найдены</div>';
+            }
+            } catch (err) {
+                console.error('Ошибка загрузки проектов:', err);
+                projectsListElement.innerHTML = '<div style="text-align: center; padding: 20px; color: #ff6666;">Ошибка загрузки проектов: ' + err.message + '</div>';
+            }
+        }
+    
+    // Загрузка деталей проекта
+    async function loadProjectDetails(projectId) {
+        console.log('Загрузка деталей проекта:', projectId);
+        currentProjectId = projectId;
+        
+        // Подсветка выбранного проекта
+        document.querySelectorAll('.project-item').forEach(item => {
+            item.classList.remove('selected');
+            if (item.dataset.projectId == projectId) {
+                item.classList.add('selected');
+            }
+        });
+        
+        // Показываем индикатор загрузки
+        document.getElementById('projectTitle').textContent = 'Загрузка...';
+        document.getElementById('projectDescription').textContent = 'Загрузка информации о проекте...';
+        
+        try {
+            const response = await fetch(`/api/v1/projects/show.php?id=${projectId}`);
+            const data = await response.json();
+            console.log('Детали проекта:', data);
+            
+            if (data.success) {
+                const project = data.data;
+                const campaign = data.campaign;
+                
+                document.getElementById('projectTitle').textContent = project.title;
+                document.getElementById('projectFullName').textContent = project.full_title || project.title;
+                document.getElementById('projectDescription').textContent = project.description || 'Описание отсутствует';
+                document.getElementById('projectDirection').textContent = project.direction_name || '—';
+                document.getElementById('projectStatus').textContent = getStatusText(project.project_status);
+                
+                // Тип проекта
+                let projectType = '';
+                if (project.commercial_type) projectType += project.commercial_type;
+                if (project.public_type) projectType += (projectType ? ' / ' : '') + project.public_type;
+                document.getElementById('projectType').textContent = projectType || '—';
+                
+                // Финансы
+                if (campaign) {
+                    document.getElementById('requiredFunds').textContent = (campaign.target_amount || 0).toLocaleString() + ' ₽';
+                    document.getElementById('collectedFunds').textContent = (campaign.collected_amount || 0).toLocaleString() + ' ₽';
+                } else {
+                    document.getElementById('requiredFunds').textContent = '0 ₽';
+                    document.getElementById('collectedFunds').textContent = '0 ₽';
+                }
+                
+                // Руководитель проекта
+                const managerElement = document.getElementById('projectManager');
+                if (project.director_nickname) {
+                    managerElement.innerHTML = `
+                        <div class="user-display-button-content" style="background: #595959; border-color: #A8E40A;">
+                            <div class="user-icon">
+                                <img src="/images/PersActor.svg" alt="Руководитель">
+                            </div>
+                            <div class="user-info">
+                                <div class="user-nickname">${escapeHtml(project.director_nickname)}</div>
+                                <div class="user-status">Руководитель проекта</div>
+                            </div>
+                        </div>
+                    `;
+                    managerElement.style.display = 'block';
+                } else {
+                    managerElement.style.display = 'none';
+                }
+                
+                // Функции
+                const functionsList = document.getElementById('requiredFunctionsList');
+                if (data.functions && data.functions.length > 0) {
+                    functionsList.innerHTML = data.functions.map(f => `<li>${escapeHtml(f.name)}</li>`).join('');
+                } else {
+                    functionsList.innerHTML = '<li>Функции не указаны</li>';
+                }
+                
+                // Ресурсы
+                const resourcesList = document.getElementById('requiredResourcesList');
+                if (data.resources && data.resources.length > 0) {
+                    resourcesList.innerHTML = data.resources.map(r => {
+                        let text = escapeHtml(r.name);
+                        if (r.quantity) {
+                            text += ` (${r.quantity} ${r.unit || 'шт.'})`;
+                        }
+                        return `<li>${text}</li>`;
+                    }).join('');
+                } else {
+                    resourcesList.innerHTML = '<li>Ресурсы не указаны</li>';
+                }
+                
+                // Форма поддержки
+                document.getElementById('donationProjectName').value = project.title;
+                document.getElementById('donationPurpose').value = `Поддержка проекта "${project.title}"`;
+            } else {
+                console.error('Ошибка загрузки проекта:', data.message);
+                document.getElementById('projectTitle').textContent = 'Ошибка загрузки';
+                document.getElementById('projectDescription').textContent = data.message || 'Не удалось загрузить информацию о проекте';
+            }
+        } catch (err) {
+            console.error('Ошибка загрузки деталей проекта:', err);
+            document.getElementById('projectTitle').textContent = 'Ошибка загрузки';
+            document.getElementById('projectDescription').textContent = 'Проверьте подключение к серверу: ' + err.message;
+        }
+    }
+    
+    // Поиск
+    const searchButton = document.getElementById('searchButton');
+    const projectNameSearch = document.getElementById('projectNameSearch');
+    const directionSearch = document.getElementById('directionSearch');
+    
+    function performSearch() {
+        const search = document.getElementById('projectNameSearch').value;
+        const direction = document.getElementById('directionSearch').value;
+        const keyword = document.getElementById('keywordSearch').value;  // Добавлено
+        loadProjects(search, direction, keyword);
+    }
+    
+    if (searchButton) {
+        searchButton.addEventListener('click', performSearch);
+    }
+    if (projectNameSearch) {
+        projectNameSearch.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+    }
+    if (directionSearch) {
+        directionSearch.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+    }   
+      
+    const keywordSearch = document.getElementById('keywordSearch');
+    if (keywordSearch) {
+        keywordSearch.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+    }
+
+
+    // Создание проекта
+    const createProjectBtn = document.getElementById('createProjectBtn');
+    if (createProjectBtn) {
+        createProjectBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const token = localStorage.getItem('auth_token');
+            if (!token) {
+                alert('Для создания проекта необходимо авторизоваться');
+                window.location.href = '/enter-reg';
+                return;
+            }
+            window.location.href = '/project-main';
+        });
+    }
+
+    // Поддержка проекта
+    const supportProjectBtn = document.getElementById('supportProjectBtn');
+    const supportForm = document.getElementById('supportForm');
+    const closeForm = document.querySelector('.close-form');
+    
+    if (supportProjectBtn) {
+        supportProjectBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (!currentProjectId) {
+                alert('Сначала выберите проект из списка');
+                return;
+            }
+            
+            const token = localStorage.getItem('auth_token');
+            if (!token) {
+                alert('Для поддержки проекта необходимо авторизоваться');
+                window.location.href = '/enter-reg';
+                return;
+            }
+            
+            supportForm.style.display = 'flex';
+        });
+    }
+    
+    if (closeForm) {
+        closeForm.addEventListener('click', () => {
+            supportForm.style.display = 'none';
+        });
+    }
+    
+    window.addEventListener('click', (e) => {
+        if (e.target === supportForm) {
+            supportForm.style.display = 'none';
+        }
+    });
+    
+    const donationForm = document.getElementById('donationForm');
+    if (donationForm) {
+        donationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const amount = document.getElementById('donationAmount').value;
+            if (!amount) {
+                alert('Введите сумму поддержки');
+                return;
+            }
+            alert(`Спасибо за поддержку! Сумма: ${amount} руб.`);
+            supportForm.style.display = 'none';
+            donationForm.reset();
+        });
+    }
+    
+    // Загружаем проекты
+    console.log('Начинаем загрузку проектов...');
+    loadProjects();
+    
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+});
+</script>

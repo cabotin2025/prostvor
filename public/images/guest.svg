@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Создано Microsoft Visio, экспорт SVG guest.svg Страница-1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events"
+		xmlns:v="http://schemas.microsoft.com/visio/2003/SVGExtensions/" width="0.53669in" height="0.256908in"
+		viewBox="0 0 38.6417 18.4973" xml:space="preserve" color-interpolation-filters="sRGB" class="st6">
+	<v:documentProperties v:langID="1049" v:metric="true" v:viewMarkup="false"/>
+
+	<style type="text/css">
+	<![CDATA[
+		.st1 {fill:#595959;stroke:#f59d56;stroke-linecap:round;stroke-linejoin:round;stroke-width:1}
+		.st2 {fill:none;stroke:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st3 {fill:#ffffff;font-family:Calibri;font-size:0.333344em}
+		.st4 {font-size:1em;text-decoration:underline}
+		.st5 {fill:#ffffff;font-family:Calibri;font-size:1.00001em}
+		.st6 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+	]]>
+	</style>
+
+	<g v:mID="0" v:index="1" v:groupContext="foregroundPage">
+		<title>Страница-1</title>
+		<v:pageProperties v:drawingScale="0.0393701" v:pageScale="0.0393701" v:drawingUnits="24" v:shadowOffsetX="8.50394"
+				v:shadowOffsetY="-8.50394"/>
+		<g id="group548-1" transform="translate(0.5,-0.5)" v:mID="548" v:groupContext="group">
+			<title>Лист.548</title>
+			<g id="group549-2" v:mID="549" v:groupContext="group">
+				<title>Лист.549</title>
+				<g id="shape550-3" v:mID="550" v:groupContext="shape">
+					<title>Лист.550</title>
+					<rect x="0" y="1" width="37.5491" height="17.4973" rx="2.83465" ry="2.83465" class="st1"/>
+				</g>
+				<g id="shape551-5" v:mID="551" v:groupContext="shape" transform="translate(6.01865,-10.8101)">
+					<title>Лист.551</title>
+					<desc>Гость</desc>
+					<v:textBlock v:margins="rect(4,4,4,4)" v:tabSpace="42.5197"/>
+					<v:textRect cx="15.874" cy="15.9834" width="31.75" height="5.02797"/>
+					<rect x="0" y="13.4694" width="31.748" height="5.02797" class="st2"/>
+					<text x="11.4" y="17.18" class="st3" v:langID="1049"><v:paragraph v:horizAlign="1"/><v:tabList/><tspan
+								class="st4">Гость</tspan></text>				</g>
+				<g id="shape552-9" v:mID="552" v:groupContext="shape" transform="translate(8.97243,-4.77657)">
+					<title>Лист.552</title>
+					<desc>Гость</desc>
+					<v:textBlock v:margins="rect(4,4,4,4)" v:tabSpace="42.5197"/>
+					<v:textRect cx="13.6939" cy="15.9834" width="27.39" height="5.02797"/>
+					<rect x="0" y="13.4694" width="27.3878" height="5.02797" class="st2"/>
+					<text x="9.22" y="17.18" class="st3" v:langID="1049"><v:paragraph v:horizAlign="1"/><v:tabList/>Гость</text>				</g>
+			</g>
+			<g id="shape553-12" v:mID="553" v:groupContext="shape" transform="translate(0.0447564,-1.66206)">
+				<title>Лист.553</title>
+				<desc>?</desc>
+				<v:textBlock v:margins="rect(4,4,4,4)" v:tabSpace="42.5197"/>
+				<v:textRect cx="2.83465" cy="10.5603" width="5.67" height="15.874"/>
+				<rect x="0" y="2.62333" width="5.66929" height="15.874" class="st2"/>
+				<text x="4" y="14.16" class="st5" v:langID="1049"><v:paragraph v:horizAlign="1"/><v:tabList/>?</text>			</g>
+		</g>
+	</g>
+</svg>

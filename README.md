@@ -1,0 +1,10 @@
+# PROSTVOR Platform
+
+Платформа для создания творческих проектов. Найдите участников, ресурсы и идеи для ваших творческих начинаний.
+
+## 🚀 Быстрый старт
+
+1. Клонируйте репозиторий:
+```bash
+git clone https://github.com/ВАШ_НИКНЕЙМ/prostvor-platform.git
+cd prostvor-platform

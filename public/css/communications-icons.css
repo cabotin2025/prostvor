@@ -1,0 +1,329 @@
+/* ==================== КОНТЕЙНЕР ДЛЯ КОММУНИКАЦИЙ В ШАПКЕ ==================== */
+.header-communications {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 0px;
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: rgba(0, 28, 51, 0.8);
+    border-top: 0px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 0px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 10;
+    animation: slideDown 0.3s ease-out;
+}
+
+/* ==================== ЛЕВАЯ ЧАСТЬ КОММУНИКАЦИЙ ==================== */
+.communication-block-left {
+    flex: 1;
+    max-width: 25%;
+    
+}
+
+.communication-icons-container {
+    display: flex;
+    gap: 5px;
+    height: 50px;
+    padding: 8px 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid #7F7F7F;
+    border-radius: 8px;
+    backdrop-filter: blur(3px);
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Неактивное состояние по умолчанию */
+.comm-icon-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    border: none;
+    cursor: default; /* По умолчанию не кликабельно */
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.3s;
+    min-width: 100px;
+    opacity: 0.7;
+}
+
+.comm-icon-button img {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 4px;
+    filter: brightness(0.5);
+    transition: filter 0.3s;
+}
+
+.comm-icon-text {
+    color: #7F7F7F;
+    font-size: 7pt;
+    text-align: center;
+    white-space: nowrap;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+}
+
+/* Активное состояние для страниц с контентом */
+body.has-content .comm-icon-button {
+    cursor: pointer;
+    opacity: 1;
+}
+
+body.has-content .communication-icons-container {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: white;
+}
+
+body.has-content .comm-icon-button img {
+    filter: brightness(1);
+}
+
+body.has-content .comm-icon-text {
+    color: white;
+}
+
+/* Ховер-эффект только на активных страницах */
+body.has-content .comm-icon-button:hover img {
+    filter: brightness(1) sepia(1) saturate(5) hue-rotate(70deg);
+}
+
+body.has-content .comm-icon-button:hover .comm-icon-text {
+    color: #A8E40A;
+}
+
+/* ==================== ПРАВАЯ ЧАСТЬ КОММУНИКАЦИЙ ==================== */
+.communication-block-right {
+    display: flex;
+    gap: 12px;
+    margin-right: 100px;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: rgba(0, 43, 77, 0.3);
+    border-radius: 8px;
+    backdrop-filter: blur(3px);
+    height: 0px;
+}
+
+.comm-right-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    min-width: 45px;
+    position: relative;
+}
+
+.comm-right-icon:hover {
+    background-color: rgba(168, 228, 10, 0.1);
+}
+
+.comm-right-icon img {
+    width: 18px;
+    height: 18px;
+    margin-bottom: 2px;
+    /*filter: invert(1);*/
+    transition: filter 0.3s;
+}
+
+.comm-right-icon:hover img {
+    filter: invert(79%) sepia(98%) saturate(468%) hue-rotate(21deg) brightness(98%) contrast(91%);
+}
+
+.comm-counter {
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    min-height: 16px;
+    min-width: 16px;
+    text-align: center;
+}
+
+/* ==================== ОБНОВЛЕННЫЕ СТИЛИ HEADER ==================== */
+.header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 5px 0 5px;
+    background-color: #001C33;
+    position: relative;
+}
+
+/* Обновляем порядок элементов в header */
+.header-buttons {
+    order: 3;
+    align-self: flex-end;
+    margin-top: 10px;
+}
+
+.header-communications {
+    order: 4;
+    width: calc(100% - 10px);
+    margin: 10px 5px 0 5px;
+}
+
+/* ==================== АДАПТИВНОСТЬ ==================== */
+@media (max-width: 1200px) {
+    .header-communications {
+        padding: 10px 15px;
+    }
+    
+    .communication-icons-container {
+        gap: 15px;
+        padding: 6px 15px;
+    }
+    
+    .comm-icon-button {
+        min-width: 90px;
+        padding: 4px 8px;
+    }
+    
+    .comm-icon-text {
+        font-size: 6.5pt;
+        max-width: 100px;
+    }
+    
+    .communication-block-right {
+        gap: 10px;
+        padding: 6px 10px;
+    }
+}
+
+@media (max-width: 900px) {
+    .header-communications {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+    
+    .communication-block-left {
+        max-width: 100%;
+        order: 2;
+    }
+    
+    .communication-block-right {
+        order: 1;
+        align-self: center;
+    }
+    
+    .communication-icons-container {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 8px 10px;
+    }
+    
+    .comm-icon-button {
+        min-width: 80px;
+        flex: 1;
+        max-width: 120px;
+    }
+    
+    .comm-icon-text {
+        font-size: 6pt;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 5px;
+    }
+    
+    .header-communications {
+        padding: 8px 10px;
+        margin: 5px 5px 0 5px;
+    }
+    
+    .communication-icons-container {
+        gap: 8px;
+        padding: 6px 10px;
+    }
+    
+    .comm-icon-button {
+        min-width: 70px;
+        padding: 3px 5px;
+    }
+    
+    .comm-icon-text {
+        font-size: 5.5pt;
+        max-width: 80px;
+    }
+    
+    .communication-block-right {
+        gap: 8px;
+        padding: 6px 10px;
+    }
+    
+    .comm-right-icon {
+        min-width: 40px;
+        padding: 4px 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .communication-icons-container {
+        gap: 5px;
+        padding: 5px 8px;
+    }
+    
+    .comm-icon-button {
+        min-width: 60px;
+        padding: 2px 4px;
+    }
+    
+    .comm-icon-text {
+        font-size: 5pt;
+        max-width: 70px;
+    }
+    
+    .comm-icon-button img {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .communication-block-right {
+        gap: 6px;
+        padding: 5px 8px;
+    }
+    
+    .comm-right-icon {
+        min-width: 35px;
+        padding: 3px 5px;
+    }
+    
+    .comm-right-icon img {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .comm-counter {
+        font-size: 10px;
+    }
+}
+
+/* Фокус для доступности */
+.comm-icon-button:focus-visible,
+.comm-right-icon:focus-visible {
+    outline: 2px solid #A8E40A;
+    outline-offset: 2px;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проект - PROSTVOR</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/user-display.css">
+    <link rel="stylesheet" href="/css/communications-icons.css">
+    <link rel="stylesheet" href="/css/panels.css">
+    <link rel="stylesheet" href="/css/calendar.css">
+    <link rel="stylesheet" href="/css/tasks.css">
+    <link rel="stylesheet" href="/css/projects.css">
+    <link rel="stylesheet" href="/css/project-main.css">
+</head>
+<body class="project-page">
+    <main class="main-content">
+        <h1 class="page-title">
+            <img src="/images/HexP.svg" alt="Проект" class="page-title-icon" style="width: 25px; height: 25px;">
+            <span id="pageProjectTitle">Проект</span>
+        </h1>
+
+        <div class="content-frame">
+            <!-- ===== ВКЛАДКИ ===== -->
+            <div class="project-tabs-container">
+                <div class="project-tabs">
+                    <div class="project-tab active" data-tab="main">
+                        <img src="/images/Tab_frame.svg" alt="" class="tab-frame">
+                        <span class="tab-label">Основное</span>
+                    </div>
+                    <div class="project-tab" data-tab="media">
+                        <img src="/images/Tab_frame.svg" alt="" class="tab-frame">
+                        <span class="tab-label">Медиаконтент</span>
+                    </div>
+                    <div class="project-tab" data-tab="workspace">
+                        <img src="/images/Tab_frame.svg" alt="" class="tab-frame">
+                        <span class="tab-label">Рабочее поле</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- ===== ВКЛАДКА "ОСНОВНОЕ" ===== -->
+            <!-- ============================================== -->
+            <div id="tab-main" class="tab-content active">
+                <div class="project-main-container">
+                    <div class="project-top-section">
+                        <!-- Левая часть -->
+                        <div class="project-info-section">
+                            <div class="project-header-row">
+                                <div id="projectDirectorDisplay" class="user-display" style="display: none;"></div>
+                                <h2 id="projectTitleMain" class="project-title-main">Название проекта</h2>
+                                <div class="idea-link-block" id="ideaLinkBlock" style="display: none;">
+                                    <img src="/images/HexI.svg" alt="Идея" class="idea-icon">
+                                    <div class="idea-frame">
+                                        <img src="/images/IdeaFrame.svg" alt="" class="idea-frame-bg">
+                                        <span id="ideaName" class="idea-name">Название идеи</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="project-info-block">
+                                <div class="keywords-block" id="keywordsBlock">
+                                    <span class="keywords-label">Ключевые слова:</span>
+                                    <span id="projectKeywords" class="keywords-value">—</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Направление Проекта:</span>
+                                    <span id="projectDirectionMain" class="info-value">—</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Статус Проекта:</span>
+                                    <span id="projectStatusMain" class="info-value">—</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Тип Проекта:</span>
+                                    <span id="projectTypeMain" class="info-value">—</span>
+                                </div>
+                            </div>
+
+                            <div class="project-descriptions">
+                                <div class="description-box short-description">
+                                    <h4>Краткое описание</h4>
+                                    <p id="projectShortDesc">Описание отсутствует</p>
+                                </div>
+                                <div class="description-box full-description">
+                                    <h4>Подробное описание</h4>
+                                    <p id="projectFullDesc">Подробное описание отсутствует</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Правая часть - управление -->
+                        <div class="project-management-section">
+                            <h3 class="management-title">Управление статусами Проекта</h3>
+
+                            <div class="management-blocks">
+                                <div class="control-button-block">
+                                    <div class="status-buttons-column" id="statusButtonsColumn">
+                                        <!-- Кнопки рендерятся из JS -->
+                                    </div>
+                                </div>
+
+                                <div class="verification-block">
+                                    <div class="verification-checkboxes">
+                                        <label class="verification-item">
+                                            <input type="checkbox" id="verifyPlatform" disabled>
+                                            <span class="check-label">Проверено Платформой</span>
+                                        </label>
+                                        <label class="verification-item">
+                                            <input type="checkbox" id="verifyProjectTutor" disabled>
+                                            <span class="check-label">Проверено куратором Проекта</span>
+                                        </label>
+                                        <label class="verification-item">
+                                            <input type="checkbox" id="verifyDirectionTutor" disabled>
+                                            <span class="check-label">Проверено куратором направления</span>
+                                        </label>
+                                        <label class="verification-item">
+                                            <input type="checkbox" id="verifyTCHead" disabled>
+                                            <span class="check-label">Проверено руководителем ТЦ</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="delete-project-btn" id="deleteProjectBtn">
+                                <img src="/images/DeleteProjectBtn.svg" alt="Удаление Проекта" class="btn-icon">
+                            </button>
+
+                            <div class="buttons-legend">
+                                <div class="legend-item"><span class="legend-dot inactive"></span><span>— неактивно</span></div>
+                                <div class="legend-item"><span class="legend-dot ready"></span><span>— готовность к действию</span></div>
+                                <div class="legend-item"><span class="legend-dot active"></span><span>— активно, выполняется</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Календарь -->
+                    <div class="project-calendar-section">
+                        <h3 class="section-title">Основные подсобытия Проекта</h3>
+                        <div class="calendar-entries" id="projectCalendar">
+                            <div class="calendar-placeholder">Календарные записи отсутствуют</div>
+                        </div>
+                        <button class="add-calendar-btn" id="addCalendarEntry">+</button>
+                    </div>
+
+                    <!-- Ресурсы -->
+                    <div class="required-resources-section">
+                        <h3 class="section-title">Требуемые ресурсы:</h3>
+                        <div class="resources-columns">
+                            <div class="resources-column">
+                                <div class="column-header"><span class="header-text">Функции</span></div>
+                                <div class="column-content" id="functionsColumn"><div class="column-empty">Функции не указаны</div></div>
+                            </div>
+                            <div class="resources-column">
+                                <div class="column-header"><span class="header-text">Материальные ресурсы</span></div>
+                                <div class="column-content" id="materialsColumn"><div class="column-empty">Ресурсы не указаны</div></div>
+                            </div>
+                            <div class="resources-column">
+                                <div class="column-header"><span class="header-text">Локации</span></div>
+                                <div class="column-content" id="locationsColumn"><div class="column-empty">Локации не указаны</div></div>
+                            </div>
+                            <div class="resources-column">
+                                <div class="column-header"><span class="header-text">Финансирование</span></div>
+                                <div class="column-content" id="financeColumn">
+                                    <div class="finance-summary">
+                                        <div class="finance-row">
+                                            <span class="finance-label">Необходимые средства:</span>
+                                            <span id="requiredFundsMain" class="finance-amount required">0 ₽</span>
+                                        </div>
+                                        <div class="finance-row">
+                                            <span class="finance-label">Собранные средства:</span>
+                                            <span id="collectedFundsMain" class="finance-amount collected">0 ₽</span>
+                                        </div>
+                                    </div>
+                                    <div class="finance-details" id="financeDetails"></div>
+                                    <div class="finance-actions">
+                                        <button class="support-project-btn" id="supportProjectMainBtn">
+                                            <img src="/images/HelpProject.svg" alt="Поддержать Проект">
+                                        </button>
+                                        <button class="grant-btn" id="grantBtn" title="Подать на грант">
+                                            <img src="/images/GrantButton2.svg" alt="Подать на грант">
+                                        </button>
+                                    </div>
+                                    <div class="supporters-block">
+                                        <span class="supporters-label">Поддержали проект:</span>
+                                        <div class="supporters-list" id="supportersList"></div>
+                                    </div>
+                                    <div class="target-financing-block" id="targetFinancingBlock">
+                                        <h4 class="financing-subtitle">Использование целевого финансирования</h4>
+                                        <div class="financing-list" id="financingList"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- ===== ВКЛАДКА "МЕДИАКОНТЕНТ" ===== -->
+            <!-- ============================================== -->
+            <div id="tab-media" class="tab-content">
+                <div class="media-content-placeholder">
+                    <div class="media-project-title" id="mediaProjectTitle">спектакль «Эх, Маша, Маша!»</div>
+                    <div class="media-grid" id="mediaGrid">
+                        <!-- Плитки рендерятся из JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- ===== ВКЛАДКА "РАБОЧЕЕ ПОЛЕ" ===== -->
+            <!-- ============================================== -->
+            <div id="tab-workspace" class="tab-content">
+                <div class="workspace-container">
+                    <!-- Верхняя лента участников -->
+                    <div class="workspace-participants" id="workspaceParticipants">
+                        <!-- Рендерится из JS -->
+                    </div>
+
+                    <!-- Основная раскладка -->
+                    <div class="workspace-layout">
+                        <!-- Левая колонка -->
+                        <div class="workspace-col workspace-col-left">
+                            <div class="workspace-section">
+                                <div class="workspace-section-header">
+                                    <span>Беседы в проекте</span>
+                                    <button class="ws-expand-btn" data-section="conversations">⤢</button>
+                                </div>
+                                <div class="conversation-tabs" id="conversationTabs">
+                                    <button class="conversation-tab active" data-conv="decor">Худ. оформление</button>
+                                    <button class="conversation-tab" data-conv="script">Сценарий</button>
+                                    <button class="conversation-tab" data-conv="music">Музыкальное оформление</button>
+                                </div>
+                                <div class="conversation-messages" id="conversationMessages">
+                                    <div class="conv-empty">Сообщений пока нет</div>
+                                </div>
+                                <div class="conversation-input">
+                                    <input type="text" placeholder="Введите текст" id="conversationInput">
+                                </div>
+                            </div>
+
+                            <div class="workspace-section">
+                                <div class="workspace-section-header">
+                                    <span>Рабочие документы</span>
+                                    <button class="ws-add-btn" id="addDocumentBtn">+</button>
+                                </div>
+                                <div class="documents-grid" id="documentsGrid">
+                                    <!-- Рендерится из JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Центральная колонка - доска проекта -->
+                        <div class="workspace-col workspace-col-center">
+                            <div class="board-header">
+                                <span class="board-year" id="boardYear">2026</span>
+                                <span class="board-sep">/</span>
+                                <span class="board-month" id="boardMonth">Февраль</span>
+                                <span class="board-sep">/</span>
+                                <span class="board-view" id="boardView">Неделя/Месяц</span>
+                            </div>
+
+                            <div class="board-week" id="boardWeek">
+                                <!-- Календарь недели рендерится из JS -->
+                            </div>
+
+                            <div class="board-timeline" id="boardTimeline">
+                                <!-- Карточки задач по времени рендерятся из JS -->
+                            </div>
+
+                            <div class="board-statuses">
+                                <div class="board-status-column" data-status="planned">
+                                    <div class="board-status-title">Планируется</div>
+                                    <div class="board-status-list" id="tasksPlanned"></div>
+                                </div>
+                                <div class="board-status-column" data-status="in_progress">
+                                    <div class="board-status-title">В работе</div>
+                                    <div class="board-status-list" id="tasksInProgress"></div>
+                                </div>
+                                <div class="board-status-column" data-status="paused">
+                                    <div class="board-status-title">Приостановлено</div>
+                                    <div class="board-status-list" id="tasksPaused"></div>
+                                </div>
+                                <div class="board-status-column" data-status="done">
+                                    <div class="board-status-title">Завершено</div>
+                                    <div class="board-status-list" id="tasksDone"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Правая колонка - ресурсы -->
+                        <div class="workspace-col workspace-col-right">
+                            <div class="workspace-section">
+                                <div class="workspace-section-header">
+                                    <span>Группы</span>
+                                    <button class="ws-add-btn">+</button>
+                                </div>
+                                <div class="group-tabs" id="groupTabs">
+                                    <button class="group-tab active" data-group="decor">Худ. оформление</button>
+                                    <button class="group-tab" data-group="script">Сценарий</button>
+                                    <button class="group-tab" data-group="music">Музыкальное оформление</button>
+                                </div>
+                                <div class="group-participants" id="groupParticipants"></div>
+                            </div>
+
+                            <div class="workspace-section">
+                                <div class="workspace-section-header">
+                                    <span>Материальные ресурсы</span>
+                                    <button class="ws-expand-btn">⤢</button>
+                                </div>
+                                <div class="resource-subsection">
+                                    <div class="resource-subtitle">Музыкальные инструменты</div>
+                                    <div class="resource-chips" id="instrumentsChips"></div>
+                                </div>
+                                <div class="resource-subsection">
+                                    <div class="resource-subtitle">Одежда</div>
+                                    <div class="resource-chips" id="clothesChips"></div>
+                                </div>
+                            </div>
+
+                            <div class="workspace-section">
+                                <div class="workspace-section-header">
+                                    <span>Локации</span>
+                                    <button class="ws-expand-btn">⤢</button>
+                                </div>
+                                <div class="resource-subsection">
+                                    <div class="resource-subtitle">Сцены</div>
+                                    <div class="resource-chips" id="scenesChips"></div>
+                                </div>
+                                <div class="resource-subsection">
+                                    <div class="resource-subtitle">Реп. залы</div>
+                                    <div class="resource-chips" id="hallsChips"></div>
+                                </div>
+                            </div>
+
+                            <div class="workspace-section">
+                                <div class="workspace-section-header">
+                                    <span>Финансирование и затраты</span>
+                                    <button class="ws-expand-btn">⤢</button>
+                                </div>
+                                <div class="resource-subsection">
+                                    <div class="resource-subtitle">Одежда</div>
+                                    <div class="finance-chips" id="clothesFinance"></div>
+                                </div>
+                                <div class="resource-subsection">
+                                    <div class="resource-subtitle">Аренда</div>
+                                    <div class="finance-chips" id="rentFinance"></div>
+                                </div>
+                                <div class="author-card" id="authorCard"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно поддержки -->
+    <div id="supportForm" class="support-form-modal">
+        <div class="support-form-content">
+            <button class="close-form" id="closeSupportForm">&times;</button>
+            <h3>Поддержка Проекта</h3>
+            <form id="donationForm">
+                <div class="form-group">
+                    <label for="donationProjectName">Название проекта:</label>
+                    <input type="text" id="donationProjectName" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="donationAmount">Сумма поддержки:</label>
+                    <input type="text" id="donationAmount" placeholder="000 000,00 рублей">
+                </div>
+                <div class="form-group">
+                    <label for="cardNumber">Номер банковской карты:</label>
+                    <input type="text" id="cardNumber" placeholder="XXXX XXXX XXXX XXXX">
+                </div>
+                <div class="form-group">
+                    <label for="donationPurpose">Назначение платежа:</label>
+                    <textarea id="donationPurpose" readonly></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-donation">Поддержать</button>
+                    <a href="#" class="invoice-link" id="invoiceLink">Получить счёт</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="deleteConfirmModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3>Подтверждение удаления</h3>
+            <p>Вы действительно хотите удалить проект?<br>Это действие нельзя отменить.</p>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" id="cancelDelete">Отмена</button>
+                <button class="modal-btn confirm" id="confirmDelete">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="calendarEntryModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3>Добавить подсобытие</h3>
+            <form id="calendarEntryForm">
+                <div class="form-group"><label>Дата:</label><input type="date" id="entryDate" required></div>
+                <div class="form-group"><label>Время:</label><input type="time" id="entryTime"></div>
+                <div class="form-group"><label>Время окончания:</label><input type="time" id="entryEndTime"></div>
+                <div class="form-group"><label>Описание:</label><textarea id="entryText" rows="3" required></textarea></div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn cancel" id="cancelCalendarEntry">Отмена</button>
+                    <button type="submit" class="modal-btn confirm">Добавить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    <div id="preloader" class="preloader" style="display: none;"><div class="preloader-spinner"></div></div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/pages/ProjectMainPage.js"></script>
+</body>
+</html>

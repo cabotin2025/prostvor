@@ -1,0 +1,520 @@
+<!-- Заголовок над рамкой -->
+<h1 class="page-title">
+    <img src="/images/HexM.svg" alt="Материальные ресурсы" class="page-title-icon" style="width: 25px; height: 25px;">
+    <img src="/images/HexF.svg" alt="Финансовые ресурсы" class="page-title-icon" style="width: 25px; height: 25px;">
+    <img src="/images/HexL.svg" alt="Локации" class="page-title-icon" style="width: 25px; height: 25px;">
+    Ресурсы
+</h1>
+<div class="content-frame">
+    
+    <datalist id="materialTypes">
+        <option value="Оборудование">
+        <option value="Инструменты">
+        <option value="Сырье">
+        <option value="Транспорт">
+        <option value="Помещение">
+        <option value="Расходные материалы">
+        <option value="Программное обеспечение">
+    </datalist>
+
+    <datalist id="materialLocations">
+        <option value="Москва">
+        <option value="Санкт-Петербург">
+        <option value="Новосибирск">
+        <option value="Екатеринбург">
+        <option value="Казань">
+        <option value="Нижний Новгород">
+        <option value="Челябинск">
+    </datalist>
+
+    <datalist id="financialTypes">
+        <option value="Грант">
+        <option value="Субсидия">
+        <option value="Инвестиции">
+        <option value="Кредит">
+        <option value="Спонсорская помощь">
+        <option value="Краудфандинг">
+    </datalist>
+
+    <datalist id="financialLocations">
+        <option value="Москва">
+        <option value="Санкт-Петербург">
+        <option value="Региональный">
+        <option value="Федеральный">
+        <option value="Международный">
+    </datalist>
+
+    <datalist id="venueTypes">
+        <option value="Концертный зал">
+        <option value="Выставочный центр">
+        <option value="Студия">
+        <option value="Театр">
+        <option value="Клуб">
+        <option value="Открытая площадка">
+        <option value="Мастерская">
+    </datalist>
+
+    <datalist id="venueLocations">
+        <option value="Москва">
+        <option value="Санкт-Петербург">
+        <option value="Новосибирск">
+        <option value="Екатеринбург">
+        <option value="Казань">
+        <option value="Нижний Новгород">
+    </datalist>
+    
+    <div class="resources-container">
+        <!-- Колонка 1: Материальные ресурсы (40%) -->
+        <div class="resources-column">
+            <div class="resources-column-header">
+                <img src="/images/HexM.svg" alt="M" class="column-icon">
+                <h2 class="column-title">Материальные ресурсы</h2>
+            </div>
+            
+            <div class="search-section">
+                <div class="search-row">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="matSearchName" class="search-input" placeholder=" ">
+                        <label class="search-label">наименование</label>
+                        <button id="matSearchBtn" class="search-button">
+                            <img src="/images/Magnifier.svg" alt="Поиск">
+                        </button>
+                    </div>
+                </div>
+                <div class="search-row split-row">
+                    <div class="search-half">
+                        <input type="text" id="matSearchType" class="search-input" placeholder=" " list="materialTypes">
+                        <label class="search-label">тип</label>
+                    </div>
+                    <div class="search-half">
+                        <input type="text" id="matSearchLocation" class="search-input" placeholder=" " list="materialLocations">
+                        <label class="search-label">местонахождение</label>
+                    </div>
+                </div>
+                <div class="search-row">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="matSearchKeywords" class="search-input" placeholder=" ">
+                        <label class="search-label">ключевые слова</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="resources-list" id="matResourcesList">
+                <div class="loading-resources">Загрузка материальных ресурсов...</div>
+            </div>
+            
+            <div class="add-resource-btn">
+                <button class="btn-add-resource" data-type="material">Добавить материальный ресурс</button>
+            </div>
+        </div>
+               
+        <!-- Колонка 2: Финансовые ресурсы (20%) -->
+        <div class="resources-column">
+            <div class="resources-column-header">
+                <img src="/images/HexF.svg" alt="F" class="column-icon">
+                <h2 class="column-title">Финансовые ресурсы</h2>
+            </div>
+            
+            <div class="search-section">
+                <div class="search-row">
+                    <div class="search-input-wrapper">
+                        <div class="amount-range">
+                            <input type="text" id="finAmountFrom" class="search-input amount-input-small" placeholder="от">
+                            <span class="amount-sep">—</span>
+                            <input type="text" id="finAmountTo" class="search-input amount-input-small" placeholder="до">
+                            <span class="amount-unit">руб.</span>
+                        </div>
+                        <label class="search-label">сумма</label>
+                        <button id="finSearchBtn" class="search-button">
+                            <img src="/images/Magnifier.svg" alt="Поиск">
+                        </button>
+                    </div>
+                </div>
+                <div class="search-row split-row">
+                    <div class="search-half">
+                        <input type="text" id="finSearchType" class="search-input" placeholder=" " list="financialTypes">
+                        <label class="search-label">тип</label>
+                    </div>
+                    <div class="search-half">
+                        <input type="text" id="finSearchLocation" class="search-input" placeholder=" " list="financialLocations">
+                        <label class="search-label">местонахождение</label>
+                    </div>
+                </div>
+                <div class="search-row">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="finSearchKeywords" class="search-input" placeholder=" ">
+                        <label class="search-label">ключевые слова условия предоставления</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="resources-list" id="finResourcesList">
+                <div class="loading-resources">Загрузка финансовых ресурсов...</div>
+            </div>
+            
+            <div class="add-resource-btn">
+                <button class="btn-add-resource" data-type="financial">Добавить финансовый ресурс</button>
+            </div>
+        </div>
+        
+        <!-- Колонка 3: Локации (40%) -->
+        <div class="resources-column">
+            <div class="resources-column-header">
+                <img src="/images/HexL.svg" alt="L" class="column-icon">
+                <h2 class="column-title">Локации (Площадки, помещения)</h2>
+            </div>
+            
+            <div class="search-section">
+                <div class="search-row">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="venueSearchName" class="search-input" placeholder=" ">
+                        <label class="search-label">наименование</label>
+                        <button id="venueSearchBtn" class="search-button">
+                            <img src="/images/Magnifier.svg" alt="Поиск">
+                        </button>
+                    </div>
+                </div>
+                <div class="search-row split-row">
+                    <div class="search-half">
+                        <input type="text" id="venueSearchType" class="search-input" placeholder=" " list="venueTypes">
+                        <label class="search-label">тип</label>
+                    </div>
+                    <div class="search-half">
+                        <input type="text" id="venueSearchLocation" class="search-input" placeholder=" " list="venueLocations">
+                        <label class="search-label">местонахождение</label>
+                    </div>
+                </div>
+                <div class="search-row">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="venueSearchKeywords" class="search-input" placeholder=" ">
+                        <label class="search-label">ключевые слова</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="resources-list" id="venuesList">
+                <div class="loading-resources">Загрузка локаций...</div>
+            </div>
+            
+            <div class="add-resource-btn">
+                <button class="btn-add-resource" data-type="venue">Добавить локацию</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let currentUser = null;
+    const userData = localStorage.getItem('user_data');
+    if (userData) {
+        try {
+            currentUser = JSON.parse(userData);
+        } catch(e) {}
+    }
+    
+    // Загрузка материальных ресурсов
+    async function loadMatResources(params = {}) {
+        const container = document.getElementById('matResourcesList');
+        container.innerHTML = '<div class="loading-resources">Загрузка...</div>';
+        
+        try {
+            let url = '/api/v1/resources/matresources.php?limit=50';
+            if (params.search) url += `&search=${encodeURIComponent(params.search)}`;
+            if (params.type) url += `&type=${encodeURIComponent(params.type)}`;
+            if (params.location) url += `&location=${encodeURIComponent(params.location)}`;
+            if (params.keywords) url += `&keywords=${encodeURIComponent(params.keywords)}`;
+            
+            const response = await fetch(url);
+            const data = await response.json();
+            
+            if (data.success && data.data.length > 0) {
+                renderMatResources(data.data);
+            } else {
+                container.innerHTML = '<div class="loading-resources">Ресурсы не найдены</div>';
+            }
+        } catch (err) {
+            console.error('Ошибка загрузки:', err);
+            container.innerHTML = '<div class="loading-resources">Ошибка загрузки данных</div>';
+        }
+    }
+    
+    // Загрузка финансовых ресурсов
+    async function loadFinResources(params = {}) {
+        const container = document.getElementById('finResourcesList');
+        container.innerHTML = '<div class="loading-resources">Загрузка...</div>';
+        
+        try {
+            let url = '/api/v1/resources/finresources.php?limit=50';
+            if (params.amount_from) url += `&amount_from=${params.amount_from}`;
+            if (params.amount_to) url += `&amount_to=${params.amount_to}`;
+            if (params.type) url += `&type=${encodeURIComponent(params.type)}`;
+            if (params.location) url += `&location=${encodeURIComponent(params.location)}`;
+            if (params.keywords) url += `&keywords=${encodeURIComponent(params.keywords)}`;
+            
+            const response = await fetch(url);
+            const data = await response.json();
+            
+            if (data.success && data.data.length > 0) {
+                renderFinResources(data.data);
+            } else {
+                container.innerHTML = '<div class="loading-resources">Ресурсы не найдены</div>';
+            }
+        } catch (err) {
+            console.error('Ошибка загрузки:', err);
+            container.innerHTML = '<div class="loading-resources">Ошибка загрузки данных</div>';
+        }
+    }
+    
+    // Загрузка локаций
+    async function loadVenues(params = {}) {
+        const container = document.getElementById('venuesList');
+        container.innerHTML = '<div class="loading-resources">Загрузка...</div>';
+        
+        try {
+            let url = '/api/v1/resources/venues.php?limit=50';
+            if (params.search) url += `&search=${encodeURIComponent(params.search)}`;
+            if (params.type) url += `&type=${encodeURIComponent(params.type)}`;
+            if (params.location) url += `&location=${encodeURIComponent(params.location)}`;
+            if (params.keywords) url += `&keywords=${encodeURIComponent(params.keywords)}`;
+            
+            const response = await fetch(url);
+            const data = await response.json();
+            
+            if (data.success && data.data.length > 0) {
+                renderVenues(data.data);
+            } else {
+                container.innerHTML = '<div class="loading-resources">Локации не найдены</div>';
+            }
+        } catch (err) {
+            console.error('Ошибка загрузки:', err);
+            container.innerHTML = '<div class="loading-resources">Ошибка загрузки данных</div>';
+        }
+    }
+    
+    // загружать типы и локации динамически из базы данных
+    async function loadFilterOptions() {
+        try {
+            // Загрузка типов материальных ресурсов
+            const typesResponse = await fetch('/api/v1/resources/types.php');
+            const typesData = await typesResponse.json();
+            if (typesData.success) {
+                const materialTypesList = document.getElementById('materialTypes');
+                typesData.data.forEach(type => {
+                    const option = document.createElement('option');
+                    option.value = type.name;
+                    materialTypesList.appendChild(option);
+                });
+            }
+            
+            // Загрузка локаций
+            const locationsResponse = await fetch('/api/v1/resources/locations.php');
+            const locationsData = await locationsResponse.json();
+            if (locationsData.success) {
+                const materialLocationsList = document.getElementById('materialLocations');
+                const financialLocationsList = document.getElementById('financialLocations');
+                const venueLocationsList = document.getElementById('venueLocations');
+                
+                locationsData.data.forEach(location => {
+                    const option = document.createElement('option');
+                    option.value = location.name;
+                    materialLocationsList.appendChild(option.cloneNode(true));
+                    financialLocationsList.appendChild(option.cloneNode(true));
+                    venueLocationsList.appendChild(option.cloneNode(true));
+                });
+            }
+        } catch (err) {
+            console.error('Ошибка загрузки опций фильтров:', err);
+        }
+    }
+
+    // Вызовите функцию после загрузки страницы
+    loadFilterOptions();
+
+    // Рендер материальных ресурсов
+    function renderMatResources(resources) {
+        const container = document.getElementById('matResourcesList');
+        if (!resources.length) {
+            container.innerHTML = '<div class="loading-resources">Ресурсы не найдены</div>';
+            return;
+        }
+        
+    container.innerHTML = resources.map(r => `
+        <div class="resource-block" data-id="${r.id}">       
+                <div class="info-block">
+                    <div class="info-name">${escapeHtml(r.title)}</div>
+                    <div class="info-row-resources">  
+                        <div class="info-type">${escapeHtml(r.resource_type || r.category || 'Не указан')}</div>
+                        <div class="info-location">${escapeHtml(r.locality_name || 'Не указано')}</div>
+                    </div>
+                </div>
+                <div class="info-row-resources">  
+                    <div class="description-block">
+                        <div class="description-text">${escapeHtml(r.description || 'Описание отсутствует')}</div>
+                    </div>
+                    <div class="images-block">
+                        <div class="main-image"><span>Фото</span></div>
+                        <div class="thumbnails">
+                            <div class="thumbnail"><span>Фото</span></div>
+                            <div class="thumbnail"><span>Фото</span></div>
+                            <div class="thumbnail geo-icon"><img src="/images/GeoIcon.svg" alt="Локация"></div>
+                        </div>
+                    </div>         
+                </div>
+        </div>
+    `).join('');
+    }
+    
+    // Рендер финансовых ресурсов
+    function renderFinResources(resources) {
+        const container = document.getElementById('finResourcesList');
+        if (!resources.length) {
+            container.innerHTML = '<div class="loading-resources">Ресурсы не найдены</div>';
+            return;
+        }
+        
+        container.innerHTML = resources.map(r => `
+            <div class="resource-block" data-id="${r.id}">
+                <div class="resource-header">
+                    <div class="info-block">
+                        <div class="info-name">${escapeHtml(r.title)}</div>
+                        <div class="info-type">${escapeHtml(r.resource_type || 'Не указан')} | ${r.amount ? r.amount.toLocaleString() + ' ' + (r.currency_code || 'руб.') : 'Сумма не указана'}</div>
+                        <div class="info-location">${escapeHtml(r.locality_name || 'Не указано')}</div>
+                    </div>
+                </div>
+                <div class="description-block">
+                    <div class="description-text">${escapeHtml(r.description || r.conditions || 'Описание отсутствует')}</div>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    // Рендер локаций
+    function renderVenues(venues) {
+        const container = document.getElementById('venuesList');
+        if (!venues.length) {
+            container.innerHTML = '<div class="loading-resources">Локации не найдены</div>';
+            return;
+        }
+        
+        container.innerHTML = venues.map(v => `
+            <div class="resource-block" data-id="${v.id}">
+                    <div class="info-block">
+                        <div class="info-name">${escapeHtml(v.title)}</div>
+                            <div class="info-row-resources">
+                                <div class="info-type">${escapeHtml(v.venue_type || 'Не указан')}</div>
+                                <div class="info-location">${escapeHtml(v.locality_name || v.address || 'Не указано')}</div>
+                            </div>
+                        ${v.capacity ? `<div class="info-amount">Вместимость: ${v.capacity} чел.</div>` : ''}
+                    </div>
+                    <div class="info-row-resources">
+                        <div class="description-block">
+                            <div class="description-text">${escapeHtml(v.description || 'Описание отсутствует')}</div>
+                        </div>
+                        <div class="images-block">
+                            <div class="main-image"><span>Фото</span></div>
+                            <div class="thumbnails">
+                                <div class="thumbnail"><span>Фото</span></div>
+                                <div class="thumbnail"><span>Фото</span></div>
+                                <div class="thumbnail geo-icon"><img src="/images/GeoIcon.svg" alt="Локация"></div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        `).join('');
+    }
+    
+    // Поисковые обработчики
+    document.getElementById('matSearchBtn')?.addEventListener('click', () => {
+        loadMatResources({
+            search: document.getElementById('matSearchName').value,
+            type: document.getElementById('matSearchType').value,
+            location: document.getElementById('matSearchLocation').value,
+            keywords: document.getElementById('matSearchKeywords').value
+        });
+    });
+    
+    document.getElementById('finSearchBtn')?.addEventListener('click', () => {
+        loadFinResources({
+            amount_from: parseFloat(document.getElementById('finAmountFrom').value) || 0,
+            amount_to: parseFloat(document.getElementById('finAmountTo').value) || 999999999,
+            type: document.getElementById('finSearchType').value,
+            location: document.getElementById('finSearchLocation').value,
+            keywords: document.getElementById('finSearchKeywords').value
+        });
+    });
+    
+    document.getElementById('venueSearchBtn')?.addEventListener('click', () => {
+        loadVenues({
+            search: document.getElementById('venueSearchName').value,
+            type: document.getElementById('venueSearchType').value,
+            location: document.getElementById('venueSearchLocation').value,
+            keywords: document.getElementById('venueSearchKeywords').value
+        });
+    });
+    
+    // Поиск по Enter
+    const searchInputs = [
+        'matSearchName', 'matSearchType', 'matSearchLocation', 'matSearchKeywords',
+        'finAmountFrom', 'finAmountTo', 'finSearchType', 'finSearchLocation', 'finSearchKeywords',
+        'venueSearchName', 'venueSearchType', 'venueSearchLocation', 'venueSearchKeywords'
+    ];
+    
+    searchInputs.forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    if (id.startsWith('mat')) {
+                        loadMatResources({
+                            search: document.getElementById('matSearchName').value,
+                            type: document.getElementById('matSearchType').value,
+                            location: document.getElementById('matSearchLocation').value,
+                            keywords: document.getElementById('matSearchKeywords').value
+                        });
+                    } else if (id.startsWith('fin')) {
+                        loadFinResources({
+                            amount_from: parseFloat(document.getElementById('finAmountFrom').value) || 0,
+                            amount_to: parseFloat(document.getElementById('finAmountTo').value) || 999999999,
+                            type: document.getElementById('finSearchType').value,
+                            location: document.getElementById('finSearchLocation').value,
+                            keywords: document.getElementById('finSearchKeywords').value
+                        });
+                    } else if (id.startsWith('venue')) {
+                        loadVenues({
+                            search: document.getElementById('venueSearchName').value,
+                            type: document.getElementById('venueSearchType').value,
+                            location: document.getElementById('venueSearchLocation').value,
+                            keywords: document.getElementById('venueSearchKeywords').value
+                        });
+                    }
+                }
+            });
+        }
+    });
+    
+    // Кнопки добавления
+    document.querySelectorAll('.btn-add-resource').forEach(btn => {
+        btn.addEventListener('click', function() {
+            if (!currentUser) {
+                alert('Для добавления ресурса необходимо авторизоваться');
+                window.location.href = '/enter-reg';
+                return;
+            }
+            alert(`Форма добавления ресурса в разработке`);
+        });
+    });
+    
+    // Загрузка данных
+    loadMatResources({});
+    loadFinResources({});
+    loadVenues({});
+    
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+});
+</script>
