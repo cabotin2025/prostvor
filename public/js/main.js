@@ -199,7 +199,6 @@
         "/js/core/config.js",
         "/js/core/api-service.js",
         "/js/auth/auth-check.js",
-        "/js/auth/auth-fixed.js",
         "/js/auth/auth-permissions.js",
         "/js/managers/StatusManager.js",
         "/js/utils/statusHelper.js",
