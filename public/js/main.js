@@ -206,7 +206,8 @@
         "/js/services/CalendarService.js",
         "/js/services/TaskService.js",
         "/js/services/NotificationService.js",
-        "/js/pages/HomePage.js"
+        "/js/pages/HomePage.js",
+        "/js/pages/ProjectMainPage.js"
     ];
     
     async function loadAll() {

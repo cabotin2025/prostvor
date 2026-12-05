@@ -2037,6 +2037,120 @@
     font-weight: bold;
 }
 
+/* ===== КРУЖКИ УРОВНЯ КОМПЕТЕНТНОСТИ ===== */
+.column-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.item-dots {
+    display: inline-flex;
+    gap: 4px;
+    margin: 0 6px;
+}
+
+.item-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    background: transparent;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.item-dot:hover {
+    transform: scale(1.15);
+}
+
+.item-dot.empty {
+    background: transparent;
+}
+
+/* Первый кружок — любитель (#D8EEBF) */
+.item-dot:nth-child(1):not(.empty) {
+    background-color: #D8EEBF;
+}
+
+/* Второй кружок — профессионал (#92D050) */
+.item-dot:nth-child(2):not(.empty) {
+    background-color: #92D050;
+}
+
+/* Третий кружок — эксперт (#6CA62D) */
+.item-dot:nth-child(3):not(.empty) {
+    background-color: #6CA62D;
+}
+
+/* Иконка роли (R) */
+.item-role-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 9px;
+    font-weight: bold;
+    margin-left: 4px;
+}
+
+.item-role-icon.actor {
+    background-color: #A8E40A;
+    color: #001C33;
+}
+
+.item-role-icon.staff {
+    background-color: #FFC000;
+    color: #001C33;
+}
+
+/* Адрес для локаций */
+.location-address {
+    display: block;
+    width: 100%;
+    color: #BFBFBF;
+    font-size: 10px;
+    font-style: italic;
+    margin-top: 2px;
+}
+
+/* ===== КНОПКИ "+" ДЛЯ ДОБАВЛЕНИЯ РЕСУРСОВ ===== */
+.column-add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 10px auto 0;
+    background-color: rgba(168, 228, 10, 0.2);
+    border: 1px solid #A8E40A;
+    border-radius: 50%;
+    color: #A8E40A;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    line-height: 1;
+    padding-bottom: 2px;
+}
+
+.column-add-btn:hover {
+    background-color: rgba(168, 228, 10, 0.4);
+    transform: scale(1.1);
+}
+
+.column-add-btn.disabled {
+    border-color: #666;
+    color: #666;
+    cursor: not-allowed;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
 /* ============================================
    АДАПТИВНОСТЬ ДОРАБОТОК
    ============================================ */
