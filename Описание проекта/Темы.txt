@@ -1,0 +1,231 @@
+Темы.
+Таблица topics
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+topic_id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+title
+character varying
+NOT NULL
+Название темы
+description
+text
+
+Описание
+topic_type_id
+integer
+NOT NULL REFERENCES 
+topic_types(id)
+Тип
+author_id
+integer
+NOT NULL REFERENCES 
+actors(actor_id)
+Автор Темы
+attachment
+character varying
+
+
+deleted_at
+timestamp with time 
+zone
+
+
+created_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_at
+timestamp with time 
+zone
+NOT NULL
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+
+Таблица topic_types
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+type
+character varying
+NOT NULL
+Типы пока не определены: “1”, 
+“2”,”3”
+
+Таблица bookmarks
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+topic_id
+character varying
+NOT NULL REFERENCES 
+topics(topic_id)
+
+author_id
+integer
+NOT NULL REFERENCES 
+actors(actor_id)
+
+created_at
+timestamp with time 
+zone
+
+
+
+Таблица topic_discussions
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+topic_id
+integer
+NOT NULL REFERENCES 
+topics(id)
+
+parent_discussion_id
+integer
+NOT NULL REFERENCES 
+topics(id)
+
+author_id
+integer
+NOT NULL REFERENCES 
+actors(actor_id)
+
+content
+text
+NOT NULL
+
+position_in_thread
+integer
+
+
+created_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_at
+timestamp with time 
+zone
+NOT NULL
+
+deleted_at
+timestamp with time 
+zone
+
+
+
+Таблица topic_comments
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+topic_id
+integer
+NOT NULL REFERENCES 
+topics(id)
+
+author_id
+integer
+NOT NULL REFERENCES 
+actors(actor_id)
+
+comment
+text
+NOT NULL
+
+created_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_at
+timestamp with time 
+zone
+NOT NULL
+
+deleted_at
+timestamp with time 
+zone
+
+
+
+Таблица topic_ bookmarks
+Наименование поля
+Формат поля
+Ограничение
+Описание
+bookmark_id
+integer
+NOT NULL REFERENCES 
+bookmarks(id)
+
+topic_id
+integer
+NOT NULL REFERENCES 
+topics(id)
+
+author_id
+integer
+NOT NULL REFERENCES 
+actors(actor_id)
+
+last_read_discussion_id
+integer
+
+
+last_read_position
+integer
+
+
+scroll_position
+jsonb
+
+
+created_at
+timestamp with time 
+zone
+
+
+updated_at
+timestamp with time 
+zone
+
+
+

@@ -1,0 +1,46 @@
+Сообщения.
+Таблица messages
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+message_id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+message
+text
+NOT NULL
+
+author_id
+integer
+NOT NULL 
+REFERENCES 
+actors(actor_id)
+Отправитель сообщения
+recipient
+integer
+NOT NULL 
+REFERENCES 
+actors(actor_id)
+Получатель сообщения
+created_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_at
+timestamp with time 
+zone
+NOT NULL
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+

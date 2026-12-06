@@ -1,0 +1,54 @@
+Уведомления.
+Таблица notifications
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+notification_id
+integer(32)
+NOT NULL
+SERIAL PRIMARY KEY
+notification
+text
+NOT NULL
+
+recipient
+integer
+NOT NULL 
+REFERENCES 
+actors(actor_id)
+Получатель уведомления
+source
+integer
+
+Источник уведомления: projects(id), 
+events(id), sub_events(id), ideas(id), 
+matresources(id), finresources(id), 
+venues(id), topics(id), services(id), 
+directions(id), function(id), requests(id), 
+offers(id), contracts(id), tasks(id),  
+actor_current_statuses
+is_read
+boolean
+
+
+created_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_at
+timestamp with 
+time zone
+NOT NULL
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+

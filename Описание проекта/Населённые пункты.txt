@@ -1,0 +1,606 @@
+Населённый пункты. (Географическое местоположение)
+
+-- ТИПЫ РЕГИОНОВ (справочник)
+CREATE TABLE region_types (
+    id SERIAL PRIMARY KEY,
+    code VARCHAR(20) UNIQUE NOT NULL, -- 'state', 'province', 'oblast', 'krai', 
+'republic'
+    name_ru VARCHAR(50) NOT NULL, -- 'штат', 'провинция', 'область', 'край', 
+'республика'
+    name_en VARCHAR(50) NOT NULL, -- 'state', 'province', 'region', 'territory', 
+'republic'
+    description TEXT,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ТИПЫ РАЙОНОВ (справочник)
+CREATE TABLE district_types (
+    id SERIAL PRIMARY KEY,
+    code VARCHAR(20) UNIQUE NOT NULL, -- 'district', 'county', 'borough'
+    name_ru VARCHAR(50) NOT NULL, -- 'район', 'округ', 'боро'
+    name_en VARCHAR(50) NOT NULL, -- 'district', 'county', 'borough'
+    description TEXT,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ТИПЫ НАСЕЛЁННЫХ ПУНКТОВ 
+CREATE TABLE locality_types (
+    id SERIAL PRIMARY KEY,
+    code VARCHAR(20) UNIQUE NOT NULL, -- 'megalopolis', 'metropolis', 'city', 
+'town', 'village'
+    name_ru VARCHAR(50) NOT NULL, -- 'мегаполис', 'метрополис', 'город', 
+'посёлок', 'село'
+    name_en VARCHAR(50) NOT NULL, -- 'megalopolis', 'metropolis', 'city', 'town', 
+'village'
+    description TEXT,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- СТРАНЫ
+CREATE TABLE countries (
+    id SERIAL PRIMARY KEY,
+    name_ru VARCHAR(100) NOT NULL, -- Россия
+    name_en VARCHAR(100) NOT NULL, -- Russia
+    population INTEGER, -- численность населения страны
+    subregion VARCHAR(100), -- субрегион (Восточная Европа, Северная Америка)
+    region VARCHAR(100), -- регион (Европа, Азия, Америка)
+    capital VARCHAR(100), -- столица
+    currency_id INTEGER REFERENCES currency(id), -- основная валюта
+    phone_code VARCHAR(10), -- телефонный код +7
+    internet_tld VARCHAR(10), -- домен верхнего уровня .ru
+    centroid GEOGRAPHY(POINT, 4326), -- географический центр страны
+    bbox GEOGRAPHY(POLYGON, 4326), -- bounding box страны
+    flag_emoji VARCHAR(10), -- флаг в виде эмодзи ????
+    flag_image_url VARCHAR(500), -- ссылка на изображение флага
+    is_active BOOLEAN DEFAULT TRUE,
+    is_independent BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Ограничения
+    CONSTRAINT chk_population CHECK (population >= 0),
+);
+
+-- РЕГИОНЫ (области, республики, штаты, провинции)
+CREATE TABLE regions (
+    id SERIAL PRIMARY KEY,
+    country_id INTEGER NOT NULL REFERENCES countries(id) ON DELETE CASCADE,
+    name_ru VARCHAR(100) NOT NULL, -- название региона
+    name_en VARCHAR(100) NOT NULL, -- название региона на английском
+    region_type_id INTEGER REFERENCES region_types(id),    -- Тип региона
+    population INTEGER, -- численность населения
+    capital VARCHAR(100), -- административный центр
+    timezone VARCHAR(50), -- часовой пояс
+    centroid GEOGRAPHY(POINT, 4326),
+    bbox GEOGRAPHY(POLYGON, 4326),
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Ограничения
+    CONSTRAINT chk_region_population CHECK (population >= 0),
+);
+-- Индексы
+    UNIQUE(country_id, name_ru);
+
+-- РАЙОНЫ (округа)
+CREATE TABLE districts (
+    id SERIAL PRIMARY KEY,
+    region_id INTEGER NOT NULL REFERENCES regions(id) ON DELETE CASCADE,
+    name_ru VARCHAR(100) NOT NULL, -- название района/округа 
+    name_en VARCHAR(100) NOT NULL, -- название района/округа на английском 
+    district_type_id INTEGER REFERENCES district_types(id),
+    population INTEGER, -- численность населения
+    admin_center VARCHAR(100), -- административный центр района
+    centroid GEOGRAPHY(POINT, 4326),
+    bbox GEOGRAPHY(POLYGON, 4326),
+    geom GEOGRAPHY(MULTIPOLYGON, 4326),
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Ограничения
+    CONSTRAINT chk_district_population CHECK (population >= 0),
+    -- Индексы
+    UNIQUE(region_id, name_ru)
+);
+
+-- НАСЕЛЁННЫЕ ПУНКТЫ (города, посёлки, сёла)
+CREATE TABLE localities (
+    id SERIAL PRIMARY KEY,
+   region_id INTEGER NOT NULL REFERENCES regions(id) ON DELETE CASCADE, 
+   district_id INTEGER REFERENCES districts(id) ON DELETE CASCADE,
+    name_ru VARCHAR(100) NOT NULL, -- название (Улан-Удэ)
+    name_en VARCHAR(100) NOT NULL, -- название на английском (Ulan-Ude)
+    historical_names TEXT[], -- исторические названия (Верхнеудинск)
+    locality_type_id INTEGER NOT NULL REFERENCES locality_types(id),
+    population INTEGER NOT NULL, -- численность населения
+    is_capital BOOLEAN DEFAULT FALSE, -- является ли столицей страны
+    is_region_capital BOOLEAN DEFAULT FALSE, -- является ли административным 
+центром региона
+    is_district_capital BOOLEAN DEFAULT FALSE, -- является ли административным 
+центром района
+    main_postcode VARCHAR(20), -- основной почтовый индекс
+    postcode_range VARCHAR(100), -- диапазон почтовых индексов
+    timezone VARCHAR(50), -- часовой пояс
+    centroid GEOGRAPHY(POINT, 4326) NOT NULL,
+    bbox GEOGRAPHY(POLYGON, 4326),
+    geom GEOGRAPHY(MULTIPOLYGON, 4326), -- границы города
+    is_active BOOLEAN DEFAULT TRUE,
+    description TEXT,
+    website VARCHAR(200), -- официальный сайт
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+        -- Ограничения
+    CONSTRAINT chk_locality_population CHECK (population >= 0),
+     -- Индексы
+    UNIQUE(region_id, name_ru, locality_type_id)
+);
+
+COMMENT ON TABLE countries IS 'Страны мира с базовой информацией';
+COMMENT ON TABLE regions IS 'Регионы (области, штаты, провинции)';
+COMMENT ON TABLE districts IS 'Районы и округа внутри регионов';
+COMMENT ON TABLE localities IS 'Населенные пункты (города, поселки, села)';
+COMMENT ON TABLE locality_types IS 'Типы населенных пунктов по размеру';
+COMMENT ON TABLE region_types IS 'Типы регионов по административному устройству';
+COMMENT ON TABLE district_types IS 'Типы районов и округов';
+
+
+-- 1. Основные индексы для поиска по названию
+CREATE INDEX idx_countries_name_ru ON countries(name_ru);
+CREATE INDEX idx_countries_name_en ON countries(name_en);
+
+CREATE INDEX idx_regions_name_ru ON regions(name_ru);
+CREATE INDEX idx_regions_name_en ON regions(name_en);
+CREATE INDEX idx_regions_country_id ON regions(country_id);
+
+CREATE INDEX idx_districts_name_ru ON districts(name_ru);
+CREATE INDEX idx_districts_name_en ON districts(name_en);
+CREATE INDEX idx_districts_region_id ON districts(region_id);
+
+CREATE INDEX idx_localities_name_ru ON localities(name_ru);
+CREATE INDEX idx_localities_name_en ON localities(name_en);
+CREATE INDEX idx_localities_region_id ON localities(region_id);
+CREATE INDEX idx_localities_district_id ON localities(district_id);
+
+-- 2. Индексы для географического поиска
+CREATE INDEX idx_countries_centroid ON countries USING GIST(centroid);
+CREATE INDEX idx_regions_centroid ON regions USING GIST(centroid);
+CREATE INDEX idx_districts_centroid ON districts USING GIST(centroid);
+CREATE INDEX idx_localities_centroid ON localities USING GIST(centroid);
+
+-- 3. Индексы для фильтрации по активности
+CREATE INDEX idx_countries_active ON countries(id) WHERE is_active = TRUE;
+CREATE INDEX idx_regions_active ON regions(id) WHERE is_active = TRUE;
+CREATE INDEX idx_districts_active ON districts(id) WHERE is_active = TRUE;
+CREATE INDEX idx_localities_active ON localities(id) WHERE is_active = TRUE;
+
+-- 4. Индекс для быстрого поиска по населению
+CREATE INDEX idx_localities_population ON localities(population DESC) WHERE 
+population > 0;
+
+-- МИНИМАЛЬНЫЕ ФУНКЦИИ
+-- 1. Функция обновления updated_at (одна для всех таблиц)
+CREATE OR REPLACE FUNCTION update_updated_at()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = CURRENT_TIMESTAMP;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- 2. Функция поиска ближайшего населенного пункта
+CREATE OR REPLACE FUNCTION find_nearest_locality(
+    longitude DECIMAL,
+    latitude DECIMAL,
+    radius_km INTEGER DEFAULT 50
+)
+RETURNS TABLE (
+    id INTEGER,
+    name_ru VARCHAR(100),
+    name_en VARCHAR(100),
+    locality_type VARCHAR(50),
+    population INTEGER,
+    distance_km DECIMAL,
+    country_name VARCHAR(100),
+    region_name VARCHAR(100)
+) AS $$
+DECLARE
+    point_geo GEOGRAPHY;
+BEGIN
+    point_geo = ST_SetSRID(ST_MakePoint(longitude, latitude), 4326)::GEOGRAPHY;
+    
+    RETURN QUERY
+    SELECT 
+        l.id,
+        l.name_ru,
+        l.name_en,
+        lt.name_ru,
+        l.population,
+        ST_Distance(l.centroid, point_geo) / 1000,
+        c.name_ru,
+        r.name_ru
+    FROM localities l
+    JOIN locality_types lt ON l.locality_type_id = lt.id
+    JOIN regions r ON l.region_id = r.id
+    JOIN countries c ON r.country_id = c.id
+    WHERE l.is_active = TRUE
+      AND ST_DWithin(l.centroid, point_geo, radius_km * 1000)
+    ORDER BY ST_Distance(l.centroid, point_geo)
+    LIMIT 1;
+END;
+$$ LANGUAGE plpgsql STABLE;
+
+-- 3. Функция получения полной иерархии местоположения
+CREATE OR REPLACE FUNCTION get_locality_path(locality_id INTEGER)
+RETURNS TABLE (
+    level VARCHAR(20),
+    name_ru VARCHAR(100),
+    name_en VARCHAR(100),
+    type_name VARCHAR(50)
+) AS $$
+BEGIN
+    RETURN QUERY
+    -- Страна
+    SELECT 'country', c.name_ru, c.name_en, 'страна'
+    FROM localities l
+    JOIN regions r ON l.region_id = r.id
+    JOIN countries c ON r.country_id = c.id
+    WHERE l.id = locality_id
+    
+    UNION ALL
+    
+    -- Регион
+    SELECT 'region', r.name_ru, r.name_en, COALESCE(rt.name_ru, 'регион')
+    FROM localities l
+    JOIN regions r ON l.region_id = r.id
+    LEFT JOIN region_types rt ON r.region_type_id = rt.id
+    WHERE l.id = locality_id
+    
+    UNION ALL
+    
+    -- Район (если есть)
+    SELECT 'district', d.name_ru, d.name_en, COALESCE(dt.name_ru, 'район')
+    FROM localities l
+    LEFT JOIN districts d ON l.district_id = d.id
+    LEFT JOIN district_types dt ON d.district_type_id = dt.id
+    WHERE l.id = locality_id AND l.district_id IS NOT NULL
+    
+    UNION ALL
+    
+    -- Населенный пункт
+    SELECT 'locality', l.name_ru, l.name_en, lt.name_ru
+    FROM localities l
+    JOIN locality_types lt ON l.locality_type_id = lt.id
+    WHERE l.id = locality_id;
+END;
+$$ LANGUAGE plpgsql STABLE;
+
+-- 4. Функция проверки существования страны при добавлении региона
+CREATE OR REPLACE FUNCTION check_country_exists()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM countries WHERE id = NEW.country_id AND is_active = TRUE) 
+THEN
+        RAISE EXCEPTION 'Страна с ID % не существует или не активна', NEW.country_id;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+
+-- МИНИМАЛЬНЫЕ ТРИГГЕРЫ
+-- 1. Триггеры updated_at для всех таблиц
+CREATE TRIGGER trigger_countries_updated_at
+    BEFORE UPDATE ON countries
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+
+CREATE TRIGGER trigger_regions_updated_at
+    BEFORE UPDATE ON regions
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+
+CREATE TRIGGER trigger_districts_updated_at
+    BEFORE UPDATE ON districts
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+
+CREATE TRIGGER trigger_localities_updated_at
+    BEFORE UPDATE ON localities
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+
+-- 2. Триггер проверки страны при добавлении региона
+CREATE TRIGGER trigger_check_country_for_region
+    BEFORE INSERT OR UPDATE ON regions
+    FOR EACH ROW EXECUTE FUNCTION check_country_exists();
+
+-- 3. Триггер для автоматической установки is_region_capital
+CREATE OR REPLACE FUNCTION update_region_capital()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.capital IS NOT NULL THEN
+        -- Снимаем статус столицы у старого населенного пункта
+        UPDATE localities 
+        SET is_region_capital = FALSE,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE region_id = NEW.id 
+          AND is_region_capital = TRUE
+          AND name_ru != NEW.capital;
+        
+        -- Устанавливаем статус новому
+        UPDATE localities 
+        SET is_region_capital = TRUE,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE region_id = NEW.id 
+          AND name_ru = NEW.capital;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_update_region_capital
+    AFTER INSERT OR UPDATE OF capital ON regions
+    FOR EACH ROW EXECUTE FUNCTION update_region_capital();
+
+-- ПРЕДСТАВЛЕНИЯ ДЛЯ УДОБСТВА
+-- 1. Полная информация о населенных пунктах
+CREATE VIEW v_localities_full AS
+SELECT 
+    l.id,
+    l.name_ru as locality_name,
+    l.name_en as locality_name_en,
+    lt.name_ru as locality_type,
+    l.population,
+    l.is_region_capital,
+    l.is_district_capital,
+    l.main_postcode,
+    l.timezone,
+    l.centroid,
+    l.website,
+    
+    -- Регион
+    r.name_ru as region_name,
+    rt.name_ru as region_type,
+    r.capital as region_capital,
+    
+    -- Страна
+    c.name_ru as country_name,
+    c.capital as country_capital,
+    c.flag_emoji,
+    c.phone_code
+    
+FROM localities l
+JOIN locality_types lt ON l.locality_type_id = lt.id
+JOIN regions r ON l.region_id = r.id
+LEFT JOIN region_types rt ON r.region_type_id = rt.id
+JOIN countries c ON r.country_id = c.id
+WHERE l.is_active = TRUE;
+
+-- 2. Статистика по регионам
+CREATE VIEW v_regions_stats AS
+SELECT 
+    r.id,
+    r.name_ru,
+    c.name_ru as country_name,
+    r.population as region_population,
+    COUNT(l.id) as locality_count,
+    SUM(l.population) as total_population,
+    AVG(l.population)::INTEGER as avg_locality_population
+FROM regions r
+JOIN countries c ON r.country_id = c.id
+LEFT JOIN localities l ON l.region_id = r.id AND l.is_active = TRUE
+WHERE r.is_active = TRUE
+GROUP BY r.id, r.name_ru, c.name_ru, r.population;
+
+
+
+-- Заполнение данными
+
+-- Типы населенных пунктов
+INSERT INTO locality_types (code, name_ru, name_en, description) VALUES
+('megalopolis', 'мегаполис', 'megalopolis', 'Крупнейшие города мира с населением 
+более 10 млн'),
+('metropolis', 'метрополис', 'metropolis', 'Крупные города с населением 1-10 
+млн'),
+('big_city', 'большой город', 'big city', 'Города с населением 250 тыс. - 1 
+млн'),
+('city', 'город', 'city', 'Города с населением 50-250 тыс.'),
+('small_city', 'малый город', 'small city', 'Города до 50 тыс. жителей'),
+('big_town', 'большой посёлок', 'big town', 'Посёлки 20-50 тыс.'),
+('town', 'посёлок', 'town', 'Посёлки 3-20 тыс.'),
+('small_town', 'малый посёлок', 'small town', 'Посёлки 1-3 тыс.'),
+('big_village', 'большое село', 'big village', 'Сёла 1-10 тыс.'),
+('village', 'село', 'village', 'Деревни 100-1000 жителей'),
+('small_village', 'малое село', 'small village', 'Сёла 10-100 жителей'),
+('hamlet', 'хутор', 'hamlet', 'Хутора до 100 жителей'),
+('ulus', 'улус', 'ulus', 'Улусы до 2000 жителей');
+
+-- Типы регионов
+INSERT INTO region_types (code, name_ru, name_en, description) VALUES
+('state', 'штат', 'state', 'Штаты (США, Индия, Австралия)'),
+('province', 'провинция', 'province', 'Провинции (Канада, Китай)'),
+('oblast', 'область', 'oblast', 'Области (Россия, Украина)'),
+('krai', 'край', 'krai', 'Края (Россия)'),
+('republic', 'республика', 'republic', 'Республики в составе федераций'),
+('autonomous_okrug', 'автономный округ', 'autonomous okrug', 'Автономные 
+округа'),
+('federal_city', 'город федерального значения', 'federal city', 'Города 
+федерального значения'),
+('region', 'регион', 'region', 'Регионы общего типа');
+
+-- Типы районов
+INSERT INTO district_types (code, name_ru, name_en, description) VALUES
+('district', 'район', 'district', 'Административный район'),
+('county', 'округ', 'county', 'Округ (США, Великобритания)'),
+('borough', 'боро', 'borough', 'Боро (Великобритания, Нью-Йорк)'),
+
+-- 1. СТРАНЫ
+INSERT INTO countries (name_ru, name_en, population, subregion, region, capital, 
+currency_id, phone_code, internet_tld, flag_emoji, centroid) VALUES
+('Россия', 'Russia', 146150000, 'Восточная Европа', 'Европа', 'Москва', (SELECT 
+id FROM currency WHERE code = 'RUB'), '+7', '.ru', '????', 
+ST_GeogFromText('POINT(37.617761 55.755773)')),
+('США', 'United States', 331900000, 'Северная Америка', 'Америка', 'Вашингтон', 
+(SELECT id FROM currency WHERE code = 'USD'), '+1', '.us', '????', 
+ST_GeogFromText('POINT(-77.036870 38.907192)')),
+('Китай', 'China', 1412000000, 'Восточная Азия', 'Азия', 'Пекин', (SELECT id FROM 
+currency WHERE code = 'CNY'), '+86', '.cn', '????', 
+ST_GeogFromText('POINT(116.407394 39.904211)')),
+('Германия', 'Germany', 83200000, 'Западная Европа', 'Европа', 'Берлин', (SELECT 
+id FROM currency WHERE code = 'EUR'), '+49', '.de', '????', 
+ST_GeogFromText('POINT(13.404954 52.520008)')),
+('Франция', 'France', 67390000, 'Западная Европа', 'Европа', 'Париж', (SELECT id 
+FROM currency WHERE code = 'EUR'), '+33', '.fr', '????', 
+ST_GeogFromText('POINT(2.352222 48.856614)')),
+('Великобритания', 'United Kingdom', 67220000, 'Северная Европа', 'Европа', 
+'Лондон', (SELECT id FROM currency WHERE code = 'GBP'), '+44', '.uk', '????', 
+ST_GeogFromText('POINT(-0.127758 51.507351)')),
+('Япония', 'Japan', 125800000, 'Восточная Азия', 'Азия', 'Токио', (SELECT id FROM 
+currency WHERE code = 'JPY'), '+81', '.jp', '????', 
+ST_GeogFromText('POINT(139.691706 35.689487)'));
+
+-- 2. РЕГИОНЫ РОССИИ
+INSERT INTO regions (country_id, name_ru, name_en, region_type_id, population, 
+capital, centroid, timezone) VALUES
+((SELECT id FROM countries WHERE name_ru = 'Россия'), 'Москва', 'Moscow', (SELECT 
+id FROM region_types WHERE code = 'federal_city'), 12655000, 'Москва', 
+ST_GeogFromText('POINT(37.617761 55.755773)'), 'Europe/Moscow'),
+((SELECT id FROM countries WHERE name_ru = 'Россия'), 'Санкт-Петербург', 'Saint 
+Petersburg', (SELECT id FROM region_types WHERE code = 'federal_city'), 5398000, 
+'Санкт-Петербург', ST_GeogFromText('POINT(30.314278 59.938806)'), 
+'Europe/Moscow'),
+((SELECT id FROM countries WHERE name_ru = 'Россия'), 'Республика Бурятия', 
+'Republic of Buryatia', (SELECT id FROM region_types WHERE code = 'republic'), 
+985000, 'Улан-Удэ', ST_GeogFromText('POINT(107.584574 51.834464)'), 
+'Asia/Irkutsk'),
+((SELECT id FROM countries WHERE name_ru = 'Россия'), 'Московская область', 
+'Moscow Oblast', (SELECT id FROM region_types WHERE code = 'oblast'), 7700000, 
+'Москва', ST_GeogFromText('POINT(37.617761 55.755773)'), 'Europe/Moscow'),
+((SELECT id FROM countries WHERE name_ru = 'Россия'), 'Новосибирская область', 
+'Novosibirsk Oblast', (SELECT id FROM region_types WHERE code = 'oblast'), 
+2800000, 'Новосибирск', ST_GeogFromText('POINT(82.920430 55.030199)'), 
+'Asia/Novosibirsk'),
+((SELECT id FROM countries WHERE name_ru = 'Россия'), 'Краснодарский край', 
+'Krasnodar Krai', (SELECT id FROM region_types WHERE code = 'krai'), 5600000, 
+'Краснодар', ST_GeogFromText('POINT(38.974711 45.035566)'), 'Europe/Moscow');
+
+-- 3. РАЙОНЫ БУРЯТИИ И МОСКВЫ
+INSERT INTO districts (region_id, name_ru, name_en, district_type_id, 
+admin_center, centroid) VALUES
+((SELECT id FROM regions WHERE name_ru = 'Республика Бурятия'), 'Северо-
+Байкальский район', 'Severo-Baykalsky District', (SELECT id FROM district_types 
+WHERE code = 'district'), 'Северобайкальск', ST_GeogFromText('POINT(109.317 
+55.633)')),
+((SELECT id FROM regions WHERE name_ru = 'Республика Бурятия'), 'Кабанский 
+район', 'Kabansky District', (SELECT id FROM district_types WHERE code = 
+'district'), 'Кабанск', ST_GeogFromText('POINT(106.652 52.050)')),
+((SELECT id FROM regions WHERE name_ru = 'Москва'), 'Центральный административный 
+округ', 'Central Administrative Okrug', (SELECT id FROM district_types WHERE code 
+= 'district'), 'Москва', ST_GeogFromText('POINT(37.617761 55.755773)')),
+((SELECT id FROM regions WHERE name_ru = 'Москва'), 'Северный административный 
+округ', 'Northern Administrative Okrug', (SELECT id FROM district_types WHERE 
+code = 'district'), 'Москва', ST_GeogFromText('POINT(37.560 55.833)'));
+
+-- 4. КРУПНЫЕ ГОРОДА РОССИИ
+INSERT INTO localities (region_id, district_id, name_ru, name_en, 
+locality_type_id, population, is_capital, is_region_capital, main_postcode, 
+timezone, centroid) VALUES
+-- Москва
+((SELECT id FROM regions WHERE name_ru = 'Москва'), (SELECT id FROM districts 
+WHERE name_ru = 'Центральный административный округ'), 'Москва', 'Moscow', 
+(SELECT id FROM locality_types WHERE code = 'megalopolis'), 12655000, true, true, 
+'101000', 'Europe/Moscow', ST_GeogFromText('POINT(37.617761 55.755773)')),
+-- Санкт-Петербург
+((SELECT id FROM regions WHERE name_ru = 'Санкт-Петербург'), NULL, 'Санкт-
+Петербург', 'Saint Petersburg', (SELECT id FROM locality_types WHERE code = 
+'metropolis'), 5398000, false, true, '190000', 'Europe/Moscow', 
+ST_GeogFromText('POINT(30.314278 59.938806)')),
+-- Новосибирск
+((SELECT id FROM regions WHERE name_ru = 'Новосибирская область'), NULL, 
+'Новосибирск', 'Novosibirsk', (SELECT id FROM locality_types WHERE code = 
+'metropolis'), 1625000, false, true, '630000', 'Asia/Novosibirsk', 
+ST_GeogFromText('POINT(82.920430 55.030199)')),
+-- Екатеринбург
+((SELECT id FROM regions WHERE name_ru = 'Свердловская область'), NULL, 
+'Екатеринбург', 'Yekaterinburg', (SELECT id FROM locality_types WHERE code = 
+'metropolis'), 1495000, false, true, '620000', 'Asia/Yekaterinburg', 
+ST_GeogFromText('POINT(60.597474 56.838011)')),
+-- Краснодар
+((SELECT id FROM regions WHERE name_ru = 'Краснодарский край'), NULL, 
+'Краснодар', 'Krasnodar', (SELECT id FROM locality_types WHERE code = 
+'metropolis'), 1100000, false, true, '350000', 'Europe/Moscow', 
+ST_GeogFromText('POINT(38.974711 45.035566)'));
+
+-- 5. ГОРОДА БУРЯТИИ
+INSERT INTO localities (region_id, district_id, name_ru, name_en, 
+locality_type_id, population, is_capital, is_region_capital, is_district_capital, 
+main_postcode, timezone, centroid) VALUES
+-- Улан-Удэ
+((SELECT id FROM regions WHERE name_ru = 'Республика Бурятия'), NULL, 'Улан-Удэ', 
+'Ulan-Ude', (SELECT id FROM locality_types WHERE code = 'big_city'), 435000, 
+false, true, true, '670000', 'Asia/Irkutsk', ST_GeogFromText('POINT(107.584574 
+51.834464)')),
+-- Северобайкальск
+((SELECT id FROM regions WHERE name_ru = 'Республика Бурятия'), (SELECT id FROM 
+districts WHERE name_ru = 'Северо-Байкальский район'), 'Северобайкальск', 
+'Severobaykalsk', (SELECT id FROM locality_types WHERE code = 'small_city'), 
+24000, false, false, true, '671700', 'Asia/Irkutsk', 
+ST_GeogFromText('POINT(109.317 55.633)')),
+-- Кабанск
+((SELECT id FROM regions WHERE name_ru = 'Республика Бурятия'), (SELECT id FROM 
+districts WHERE name_ru = 'Кабанский район'), 'Кабанск', 'Kabansk', (SELECT id 
+FROM locality_types WHERE code = 'town'), 6000, false, false, true, '671200', 
+'Asia/Irkutsk', ST_GeogFromText('POINT(106.652 52.050)')),
+-- Гусиноозёрск
+((SELECT id FROM regions WHERE name_ru = 'Республика Бурятия'), NULL, 
+'Гусиноозёрск', 'Gusinoozyorsk', (SELECT id FROM locality_types WHERE code = 
+'town'), 23000, false, false, false, '671160', 'Asia/Irkutsk', 
+ST_GeogFromText('POINT(106.500 51.283)')),
+-- Кяхта
+((SELECT id FROM regions WHERE name_ru = 'Республика Бурятия'), NULL, 'Кяхта', 
+'Kyakhta', (SELECT id FROM locality_types WHERE code = 'town'), 20000, false, 
+false, false, '671840', 'Asia/Irkutsk', ST_GeogFromText('POINT(106.450 
+50.350)'));
+
+-- 6. МИРОВЫЕ СТОЛИЦЫ
+INSERT INTO localities (region_id, name_ru, name_en, locality_type_id, 
+population, is_capital, is_region_capital, main_postcode, timezone, centroid) 
+VALUES
+-- Вашингтон (США)
+((SELECT id FROM countries WHERE name_ru = 'США'), 'Вашингтон', 'Washington 
+D.C.', (SELECT id FROM locality_types WHERE code = 'city'), 705000, true, true, 
+'20001', 'America/New_York', ST_GeogFromText('POINT(-77.036870 38.907192)')),
+-- Пекин (Китай)
+((SELECT id FROM countries WHERE name_ru = 'Китай'), 'Пекин', 'Beijing', (SELECT 
+id FROM locality_types WHERE code = 'megalopolis'), 21540000, true, true, 
+'100000', 'Asia/Shanghai', ST_GeogFromText('POINT(116.407394 39.904211)')),
+-- Берлин (Германия)
+((SELECT id FROM countries WHERE name_ru = 'Германия'), 'Берлин', 'Berlin', 
+(SELECT id FROM locality_types WHERE code = 'metropolis'), 3669000, true, true, 
+'10115', 'Europe/Berlin', ST_GeogFromText('POINT(13.404954 52.520008)')),
+-- Париж (Франция)
+((SELECT id FROM countries WHERE name_ru = 'Франция'), 'Париж', 'Paris', (SELECT 
+id FROM locality_types WHERE code = 'megalopolis'), 2148000, true, true, '75000', 
+'Europe/Paris', ST_GeogFromText('POINT(2.352222 48.856614)')),
+-- Лондон (Великобритания)
+((SELECT id FROM countries WHERE name_ru = 'Великобритания'), 'Лондон', 'London', 
+(SELECT id FROM locality_types WHERE code = 'megalopolis'), 8982000, true, true, 
+'EC1A', 'Europe/London', ST_GeogFromText('POINT(-0.127758 51.507351)')),
+-- Токио (Япония)
+((SELECT id FROM countries WHERE name_ru = 'Япония'), 'Токио', 'Tokyo', (SELECT 
+id FROM locality_types WHERE code = 'megalopolis'), 13960000, true, true, '100-
+0001', 'Asia/Tokyo', ST_GeogFromText('POINT(139.691706 35.689487)')),
+-- Подмосковные города
+((SELECT id FROM regions WHERE name_ru = 'Московская область'), 'Химки', 
+'Khimki', (SELECT id FROM locality_types WHERE code = 'city'), 257000, false, 
+false, '141400', 'Europe/Moscow', ST_GeogFromText('POINT(37.450 55.900)')),
+((SELECT id FROM regions WHERE name_ru = 'Московская область'), 'Балашиха', 
+'Balashikha', (SELECT id FROM locality_types WHERE code = 'city'), 507000, false, 
+false, '143900', 'Europe/Moscow', ST_GeogFromText('POINT(37.967 55.800)')),
+((SELECT id FROM regions WHERE name_ru = 'Московская область'), 'Одинцово', 
+'Odintsovo', (SELECT id FROM locality_types WHERE code = 'city'), 141000, false, 
+false, '143000', 'Europe/Moscow', ST_GeogFromText('POINT(37.283 55.667)')),
+((SELECT id FROM regions WHERE name_ru = 'Московская область'), 'Красногорск', 
+'Krasnogorsk', (SELECT id FROM locality_types WHERE code = 'city'), 175000, 
+false, false, '143400', 'Europe/Moscow', ST_GeogFromText('POINT(37.317 
+55.817)'));
+
+

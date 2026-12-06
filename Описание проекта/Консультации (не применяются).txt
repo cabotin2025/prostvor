@@ -1,0 +1,42 @@
+!!! НЕ ПРИМЕНЯЕТСЯ !!! Сделана для пробы
+Консультации (consultations).
+Консультация (consultation) – предоставление интересующей информации. 
+Консультация может предоставляться как бесплатно, так и за вознаграждение 
+(commercial_types: 'commercial' или 'non-commercial').
+Консультация может быть как открытой, так и закрытой (public_types:'public' или 'non-
+public').
+Консультации, как и Услуги, могут быть получены через запрос (request) и предложены 
+через предложение (offer)
+Консультация по запросу – процесс получения информации по запросу Участника.
+Предложение консультации
+Предложение консультации – предложение Участника ТЦ о предоставлении 
+интересующей информации по определённому вопросу или по определённой тематике 
+вопросов.
+
+CREATE TABLE IF NOT EXISTS consultations (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(150), -- название Консультации
+    open_part TEXT, -- открытая часть описания
+    closed_part TEXT, -- закрытая часть описания
+    detail_description TEXT, --детальное описание
+    direction_id INTEGER REFERENCES directions(id), -- направление, в котором 
+запрашивается или предлагается Консультация
+    commercial_type_id INTEGER REFERENCES commercial_types(id), -- тип 
+коммерциализации ('коммерческая', 'некоммерческая')
+    public_type_id INTEGER NOT NULL REFERENCES public_types(id) DEFAULT 1, -- тип 
+публичности ('публичная', 'непубличная')
+    attachment VARCHAR(255), -- вложение
+    keywords TEXT[] DEFAULT '{}', -- ключевые слова для поиска Консультации
+    deleted_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    created_by INTEGER REFERENCES actors(id),
+    updated_by INTEGER REFERENCES actors(id)
+);
+
+
+    request_id INTEGER NOT NULL REFERENCES actors(id) ON DELETE CASCADE, -- 
+Участник, запрашивающий Консультацию
+    offerer_id INTEGER NOT NULL REFERENCES actors(id) ON DELETE CASCADE, --        
+Участник, предлагающий Консультацию
+

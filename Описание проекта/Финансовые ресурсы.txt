@@ -1,0 +1,99 @@
+Финансовые ресурсы.
+Таблица finresources
+Наименование поля
+Формат поля
+Ограничение
+Описание
+finresource_id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+title
+character varying
+NOT NULL
+
+description
+text
+
+
+finresource_type_id
+integer
+NOT NULL REFERENCES 
+finresource_types(id)
+
+attachment
+character varying
+
+
+deleted_at
+timestamp with time 
+zone
+
+
+created_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_at
+timestamp with time 
+zone
+NOT NULL
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+geom
+USER-DEFINED
+
+
+latitude
+numeric
+
+
+longitude
+numeric
+
+
+
+Таблица finresource_types
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+
+type
+character varying (50)
+NOT NULL
+Донаты, Спонсорская помощь, 
+Целевое финансирование, 
+Государственное финансирование, 
+Муниципальное финансирование, 
+Средства Участника
+
+Таблица finresource_owners (Владельцы Материальных ресурсов)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+finresource_id
+integer
+REFERENCES 
+finresources(matresource_id)
+Финансовый ресурс
+owner_id
+integer
+REFERENCES 
+actors(actor_id)
+Владелец Локации
+

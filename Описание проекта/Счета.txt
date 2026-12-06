@@ -1,0 +1,155 @@
+Счета.
+
+-- Типы счетов
+CREATE TABLE account_types (
+    id SERIAL PRIMARY KEY,
+    code VARCHAR(4) UNIQUE NOT NULL, -- код типа ('ACTR', 'PRJ','EVNT','CNTR', 'CLB', 'PLTF')     
+    description TEXT -- тип ('счёт Участника', 'счёт Проекта','счёт События','счёт Творческого 
+центра', 'счёт Клуба', 'счёт Платформы')     
+);
+
+-- Заполнение типов счетов
+INSERT INTO account_types (code, description) VALUES
+('ACTR', 'счёт Участника'),
+('PRJ', 'счёт Проекта'),
+('EVNT', 'счёт События'),
+('CNTR', 'счёт Творческого центра'),
+('CLB', 'счёт Клуба'),
+('PLTF', 'счёт Платформы');
+
+-- Счета
+CREATE TABLE accounts (
+    id SERIAL PRIMARY KEY,
+    type_id INTEGER NOT NULL REFERENCES account_types(id) ON DELETE CASCADE,
+    number VARCHAR(12) UNIQUE, -- номер счёта
+    description TEXT, -- описание (информация о Творческом центре)
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Счета Участников
+CREATE TABLE actors_accounts (
+    actor_id INTEGER NOT NULL REFERENCES actors(id) ON DELETE CASCADE,
+    account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (actor_id, account_id)
+);
+
+-- Счета Проектов
+CREATE TABLE projects_accounts (
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (project_id, account_id)
+);
+
+-- Счета Событий
+CREATE TABLE events_accounts (
+    event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+    account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (event_id, account_id)
+);
+
+-- Счета Клубов
+CREATE TABLE clubs_accounts (
+    club_id INTEGER NOT NULL REFERENCES clubs(id),
+    account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (club_id, account_id)
+);
+
+-- Счета Творческих центров
+CREATE TABLE creative_centers_accounts (
+    creative_center_id INTEGER NOT NULL REFERENCES creative_centers(id),
+    account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (creative_center_id, account_id)
+);
+
+
+
+Определения:
+Платформа – сайт творческого центра «PROSTVOR»
+Коммерческий Проект или Событие – Проект или Событие, цель которых получение 
+прибыли.
+Условная единица – денежная единица Площадки COIN ('COIN', 'Коин', '¤'). На начальном 
+этапе, при запуске системы, устанавливается курс Коин=Российский Рубль. Соответственно 
+устанавливаются курсы по отношению к другим валютам. 
+
+Все расчёты на площадке (если не оговорено иное) производятся в условных единицах. У 
+каждого Участника, Проекта, События, Клуба, Творческого центра имеется свой счёт. 
+Номер счёта (accounts(type_id, number) создаётся в момент создания Участника, Проекта, 
+События, Клуба или Творческого центра и остаётся неизменным в базе данных. При 
+удалении Участника, Проекта или События индивидуальный счёт (запись в 
+actors_accounts, projects_accounts, events_accounts) удаляется. Счета Клубов и Творческих 
+центров сохраняются вне зависимости от удаления Клуба или Творческого центра. При 
+совершении операций (транзакций) происходит либо зачисление, либо списание с 
+соответствующего счёта. Необходимо реализовать получение актуального остатка на 
+счету. Необходимо вести историю движения по счёту.
+
+Участники оплачивают Платформе за: 
+1.	создание коммерческих Проектов или Событий;
+2.	реализацию товаров (материальных ресурсов) или услуг через Платформу 
+(при заключении договора на платформе) – 1% от суммы сделки;
+3.	получение денежных средств (донаты) в качестве помощи Проекту или 
+Событию через Платформу (кнопки «Поддержать Проект», «Поддержать 
+Событие») - 5% от суммы собранных средств.
+Также, Платформа получает добровольные пожертвования от Участников и Гостей 
+(через кнопку «поддержать PROSTVOR» или любыми другими способами).
+Разница между доходами Платформы и её расходами направляется на укрепление 
+курса. Необходимо создать систему расчёта курса условной единицы.
+
+Сбор средств.
+При сборе средств в Проектах необходимо предусмотреть следующее:
+1.	доступность сбора средств, только если Проект находится в статусах: 
+'формирование', 'в работе', 'приостановлен';  
+2.	возможность указания желаемой суммы, собранной суммы и потраченной 
+суммы.
+При сборе средств в Событиях необходимо предусмотреть следующее:
+1.	доступность сбора средств, только если Событие находится в статусах: 
+'формирование', 'в работе', 'приостановлено';  
+2.	возможность указания желаемой суммы, собранной суммы и потраченной 
+суммы.
+При сборе средств в Клубах, в Творческих центрах и на Платформе необходимо 
+предусмотреть следующее:
+1.	возможность указания собранной суммы и потраченной суммы.
+
+
+
+Краткое пояснение архитектуры:
+1.	Многоуровневая система счетов:
+o	Базовые счета (accounts) с поддержкой мультивалютности
+o	Привязки к сущностям через junction-таблицы
+o	Автоматическое создание счетов при создании сущностей
+2.	Транзакционная модель:
+o	Атомарные операции с проверкой баланса
+o	Поддержка конвертации валют
+o	Разделение на основную сумму и комиссии
+o	Полный аудит всех операций
+3.	Комиссионная система:
+o	Гибкие правила расчета комиссий
+o	Разные типы комиссий (процентные, фиксированные)
+o	Минимальные/максимальные ограничения
+o	Автоматическое начисление в отдельный счет
+4.	Курсовая система COIN:
+o	Динамический расчет курса на основе резервов
+o	Ограничение волатильности (не более 10% в день)
+o	Полная история изменения цен
+o	Автоматическое обновление связанных курсов
+5.	Безопасность и аудит:
+o	Проверка достаточности средств
+o	Блокировки для предотвращения гонок
+o	Полная история всех операций
+o	Разграничение прав доступа
+6.	Масштабируемость:
+o	Использование BIGSERIAL для транзакций
+o	Эффективные индексы для быстрого поиска
+o	Возможность партиционирования по датам
+o	Подготовка к шардированию
+

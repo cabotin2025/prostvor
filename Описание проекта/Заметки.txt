@@ -1,0 +1,12 @@
+Заметки.
+Таблица notes
+CREATE TABLE notes (
+    id SERIAL PRIMARY KEY,
+    entity_id INTEGER NOT NULL REFERENCES entities(entity_id),
+    content TEXT NOT NULL,
+    author_id BIGINT NOT NULL REFERENCES actors(id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_notes_entity ON notes(entity_id);

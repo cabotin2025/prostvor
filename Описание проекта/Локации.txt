@@ -1,0 +1,107 @@
+Локации.
+Таблица venues
+Наименование поля
+Формат поля
+Ограничение
+Описание
+venue_id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+title
+character varying
+NOT NULL
+Краткое название 
+Локации
+full_title
+character varying
+
+Полное название Локации
+venue_type_id
+integer
+NOT NULL REFERENCES 
+venue_types(id)
+
+description
+text
+
+Описание
+location_id
+integer
+NOT NULL REFERENCES 
+locations(id)
+
+attachment
+character varying
+
+
+deleted_at
+timestamp with time 
+zone
+
+
+created_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_at
+timestamp with time 
+zone
+NOT NULL
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+geom
+USER-DEFINED
+
+
+latitude
+numeric
+
+
+longitude
+numeric
+
+
+
+Таблица venue_types
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+type
+character varying (50)
+NOT NULL
+сценическая площадка, 
+кафе, офис, зал, 
+помещение, лаборатория
+
+Таблица venue_owners (Владельцы Локаций)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+venue_id
+integer
+REFERENCES 
+venues(venue_id)
+Локация
+owner_id
+integer
+REFERENCES 
+actors(actor_id)
+Владелец Локации
+

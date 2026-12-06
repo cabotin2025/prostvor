@@ -1,0 +1,346 @@
+Таблица files 
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+file_id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+entity_type_id
+integer
+NOT NULL 
+REFERENCES  
+entity_types(id)
+
+entity_record_id
+integer
+NOT NULL
+
+file_url
+text
+NOT NULL
+
+storage_type
+character varying(20)
+
+
+file_type
+character varying(50)
+NOT NULL
+
+file_category
+character varying(50)
+
+
+file_name
+character varying(255)
+
+
+original_name
+character varying(255)
+
+
+mime_type
+character varying(100)
+
+
+file_size
+integer
+
+
+dimensions
+jsonb
+
+
+description
+text
+
+
+tags
+ARRAY
+
+
+sort_order
+integer
+
+
+is_primary
+boolean
+
+
+is_public
+boolean
+
+
+requires_auth
+boolean
+
+
+metadata
+jsonb
+
+
+uploaded_at
+timestamp without time 
+zone
+
+
+uploaded_by
+integer
+REFERENCES 
+actors(actor_id)
+
+validated_by
+integer
+REFERENCES 
+actors(actor_id)
+
+validated_at
+timestamp without time 
+zone
+
+
+expires_at
+timestamp without time 
+zone
+
+
+version
+integer
+
+
+previous_version_id
+integer
+
+
+checksum
+character varying(64)
+
+
+
+
+Таблица file_access_log
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+access_id
+integer
+NOT NULL
+
+file_id
+integer
+NOT NULL 
+REFERENCES 
+files(file_id)
+
+actor_id
+integer
+NOT NULL 
+REFERENCES 
+actors(actor_id)
+
+action
+character varying(20)
+NOT NULL
+
+access_time
+timestamp without time 
+zone
+
+
+ip_address
+inet
+
+
+user_agent
+text
+
+
+referrer
+text
+
+
+duration
+integer
+
+
+
+
+Таблица file_previews
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+preview_id
+integer
+NOT NULL
+
+file_id
+integer
+NOT NULL 
+REFERENCES 
+files(file_id)
+
+preview_url
+text
+NOT NULL
+
+preview_type
+character varying(20)
+
+
+width
+integer
+
+
+height
+integer
+
+
+file_size
+integer
+
+
+generated_at
+timestamp without time 
+zone
+
+
+generated_by
+character varying(50)
+
+
+
+
+Таблица file_relations
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+relation_id
+integer
+NOT NULL
+
+source_file_id
+integer
+
+
+target_file_id
+integer
+
+
+relation_type
+character varying(50)
+NOT NULL
+
+description
+text
+
+
+created_at
+timestamp without time 
+zone
+
+
+created_by
+integer
+
+
+
+
+Таблица file_specific_metadata
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+metadata_id
+integer
+NOT NULL
+
+file_id
+integer
+NOT NULL 
+REFERENCES 
+files(file_id)
+
+camera_model
+character varying(100)
+
+
+exposure_time
+character varying(50)
+
+
+aperture
+character varying(20)
+
+
+iso
+integer
+
+
+taken_at
+timestamp without time 
+zone
+
+
+author
+character varying(255)
+
+
+title
+character varying(255)
+
+
+subject
+text
+
+
+keywords
+ARRAY
+
+
+page_count
+integer
+
+
+duration
+integer
+
+
+bitrate
+integer
+
+
+codec
+character varying(50)
+
+
+sample_rate
+integer
+
+
+created_with
+character varying(255)
+
+
+software_used
+character varying(255)
+
+
+
+
+
+
+
+
+
+
+

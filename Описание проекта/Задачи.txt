@@ -1,0 +1,163 @@
+Задачи.
+Таблица tasks
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+task_id
+integer
+
+SERIAL PRIMARY KEY
+task
+text
+
+
+author_id
+
+REFERENCES 
+actors(actor_id)
+
+task_type_id
+integer
+REFERENCES 
+task_types(id)
+
+task_status_id
+integer
+REFERENCES 
+task_statuses(id)
+Статус задачи: планируется,  в 
+работе, приостановлена, 
+завершена
+due_date
+date
+
+
+priority
+integer
+
+
+deleted_at
+timestamp with time 
+zone
+
+
+created_at
+timestamp with time 
+zone
+
+
+updated_at
+timestamp with time 
+zone
+
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+
+Таблица task_types
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+type
+character varying
+NOT NULL
+
+
+Таблица task_statuses
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+status
+character varying
+NOT NULL
+планируется,  в работе, 
+приостановлена, завершена
+
+Таблица projects_tasks (Задачи в Проектах)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+task_id
+integer
+NOT NULL REFERENCES 
+tasks(task_id)
+
+project_id
+integer
+NOT NULL REFERENCES 
+projects(project_id)
+
+
+Таблица events_tasks (Задачи в Событиях)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+task_id
+integer
+NOT NULL REFERENCES 
+tasks(task_id)
+
+events_id
+integer
+NOT NULL REFERENCES 
+events(event_id)
+
+
+Таблица actors_tasks (Задачи для Участников)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+actor_id
+integer
+NOT NULL REFERENCES 
+actors(actor_id)
+
+task_id
+integer
+NOT NULL REFERENCES 
+tasks(task_id)
+
+
+Таблица group_tasks (Задачи для групп)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+task_id
+integer
+NOT NULL REFERENCES 
+tasks(task_id)
+
+group_id
+integer
+NOT NULL REFERENCES 
+groups(group_id)
+
+

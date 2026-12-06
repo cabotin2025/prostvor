@@ -1,0 +1,54 @@
+Рейтинг (оценка).
+Таблица ratings
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+rating_id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+actor_id
+integer
+NOT NULL 
+REFERENCES 
+actors(actor_id)
+
+entity_id
+integer
+NOT NULL 
+REFERENCES 
+entities(entity_id)
+
+rating_type_id
+integer
+NOT NULL 
+REFERENCES 
+rating_types(id)
+Тип оценки: положительная, 
+отрицательная
+created_at
+timestamp with time zone
+
+
+
+Таблица rating_types
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+PRIMARY KEY
+type
+character varying(20)
+NOT NULL
+Значения: положительная, отрицательная
+description
+text
+
+
+

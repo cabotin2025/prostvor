@@ -1,0 +1,225 @@
+События (events) и Подсобытия (sub_events).
+Таблица events
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+event_id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+title
+character varying(200)
+NOT NULL
+
+description
+text
+
+Описание События
+start_date
+date
+NOT NULL
+Дата начала События
+end_date
+date
+
+Дата окончания События
+start_time
+time without time zone
+
+Время начала События
+end_time
+time without time zone
+
+Время окончания События
+event_type_id
+integer
+NOT NULL 
+REFERENCES 
+event_types(id)
+Тип События
+account
+character varying(12)
+
+Персональный счёт События
+keywords
+TEXT[]
+DEFAULT '{}'
+
+attachment
+character varying(255)
+
+
+event_status_id
+integer
+NOT NULL 
+REFERENCES 
+event_statuses(id)
+Статус события
+author_id
+integer
+
+Автор события
+event_admin_id
+integer
+REFERENCES 
+actors(actor_id)
+Администратор события
+deleted_at
+timestamp with time 
+zone
+
+
+created_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_by
+integer
+
+
+
+Таблица event_types
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+type
+character varying (20)
+NOT NULL
+Тип События: публичное, непубличное
+
+Таблица event_statuses
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+status
+character varying(50)
+NOT NULL
+Статус События: инициация, формирование, 
+в работе, приостановлено, завершено, 
+удалено
+description
+text
+
+
+
+Таблица sub_events
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+sub_event_id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+title
+character varying(50)
+NOT NULL
+Название
+description
+text
+
+Описание
+start_date
+date
+
+Дата начала
+end_date
+date
+
+Дата окончания
+start_time
+time without time zone
+
+Время начала
+end_time
+time without time zone
+
+Время окончания
+attachment
+character varying(255)
+
+Вложение
+sub_event_status 
+_id
+integer
+NOT NULL REFERENCES 
+sub_event_statuses(id)
+Статус события
+author_id
+integer
+NOT NULL REFERENCES 
+actors(actor_id)
+Автор события
+keywords
+TEXT[] 
+DEFAULT '{}'
+
+deleted_at
+timestamp with time 
+zone
+
+
+created_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_by
+integer
+REFERENCES 
+actors(actor_id)
+
+
+Таблица sub_event_statuses
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+status
+character varying(50)
+NOT NULL
+Статус Подсобытия: инициация, в работе, 
+завершено, удалено
+description
+text
+
+
+
+Создание События.
+Событие может быть инициированj авторизированным Участником выбором в 
+выпадающем меню верхней строки меню «События» пункта «Создать событие», либо 
+нажатием кнопки «Создать событие» на странице. Участник, инициировавший событие, 
+указывается в таблице как Автор События (author_id, значение из actors.id). Автор события 
+может через отправку запроса назначить Администратора события (event_admin_id, 
+значение из actors.id)

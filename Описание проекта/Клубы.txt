@@ -1,0 +1,43 @@
+Клубы.
+-- Клубы по интересам
+CREATE TABLE IF NOT EXISTS clubs (
+    id SERIAL PRIMARY KEY,
+    public_type_id INTEGER NOT NULL REFERENCES public_types(id) DEFAULT 1, -- тип 
+публичности ('публичный', 'непубличный')
+    name VARCHAR(50) NOT NULL, -- название Клуба
+    description TEXT, -- описание
+    direction_id INTEGER REFERENCES directions(id), -- направление, в котором 
+создан Клуб
+    director_id INTEGER NOT NULL REFERENCES actors(id), -- руководитель Клуба
+    keywords TEXT[] DEFAULT '{}', -- ключевые слова для поиска   
+    fundraising_enabled BOOLEAN DEFAULT FALSE,
+    fundraising_collected_amount DECIMAL(20, 8) DEFAULT 0,
+    fundraising_spent_amount DECIMAL(20, 8) DEFAULT 0,
+    deleted_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    created_by INTEGER REFERENCES actors(id),
+    updated_by INTEGER REFERENCES actors(id)
+);
+COMMENT ON TABLE clubs IS 'Клубы по интересам - постоянные объединения 
+участников';
+COMMENT ON COLUMN clubs.fundraising_enabled IS 'Разрешен ли сбор средств для 
+клуба';
+
+-- Члены Клубов
+CREATE TABLE IF NOT EXISTS clubs_actors (
+    club_id INTEGER NOT NULL REFERENCES clubs(id) ON DELETE CASCADE,
+    actor_id INTEGER NOT NULL REFERENCES actors(id) ON DELETE CASCADE,
+    joined_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (club_id, actor_id)
+);
+
+*	Принцип: Активное ядро и рядовые члены
+*	Строение:
+1.	Председатель Клуба (director);
+2.	Актив: группа активистов, которые знают друг друга и влияют на работу 
+клуба. Выбирают Председателя Клуба;
+3.	Участники (members): Остальные участники клуба. Просто Участники ТЦ.
+
+
+
+

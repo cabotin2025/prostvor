@@ -1,0 +1,63 @@
+Услуги.
+Таблица services
+Наименование поля
+Формат поля
+Ограничение
+Описание
+service_id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+title
+character varying
+NOT NULL
+
+description
+text
+
+
+attachment
+character varying
+
+
+deleted_at
+timestamp with time 
+zone
+
+
+created_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_at
+timestamp with time 
+zone
+NOT NULL
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+
+Таблица service_owners (Владельцы Услуг)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+service_id
+integer
+REFERENCES 
+services(service_id)
+Локация
+owner_id
+integer
+REFERENCES 
+actors(actor_id)
+Владелец Локации
+

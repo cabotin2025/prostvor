@@ -1,0 +1,774 @@
+Участники.
+Таблица actors
+CREATE TABLE actors (
+    actor_id SERIAL PRIMARY KEY,
+    nickname VARCHAR(50) NOT NULL,
+    actor_type_id INTEGER NOT NULL REFERENCES actor_types(id) ON DELETE 
+RESTRICT,
+    actor_icon_id INTEGER NOT NULL REFERENCES actor_icons(id),
+    keywords TEXT[] DEFAULT '{}',
+    account VARCHAR(12) UNIQUE,
+    color_frame VARCHAR(20),
+    deleted_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    created_by INTEGER, -- будет добавлен FOREIGN KEY позже
+    updated_by INTEGER, -- будет добавлен FOREIGN KEY позже
+    
+    -- Индексы
+    CONSTRAINT check_nickname_format 
+        CHECK (nickname !~ '^[0-9]+$' AND nickname ~ '^[A-Za-zА-Яа-яЁё0-9_\-
+\. ]+$')
+);    
+CONSTRAINT actors_account_key UNIQUE(account)
+);
+CREATE INDEX idx_actors_nickname ON actors(nickname);
+CREATE INDEX idx_actors_account ON actors(account);
+
+-- Комментарии к таблице и полям
+COMMENT ON TABLE actors IS 'Таблица участников творческих центров';
+COMMENT ON COLUMN actors.nickname IS 'Псевдоним участника, не может содержать 
+только цифры';
+COMMENT ON COLUMN actors.keywords IS 'Массив ключевых слов для поиска';
+
+Таблица actor_ icons
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+name
+character varying(20)
+
+3 иконки: человек, сообщество, организация.
+attachment
+character varying(255)
+
+Ссылка на иконку
+Description
+TEXT
+
+Описание
+
+Таблица actor_types
+CREATE TABLE actor_types (
+    id SERIAL PRIMARY KEY,
+    code VARCHAR(20) UNIQUE NOT NULL, –- person, community, organization
+    name VARCHAR(50) NOT NULL --  человек, сообщество, организация
+);
+
+Таблица actor_statuses
+CREATE TABLE actor_statuses (
+    id SERIAL PRIMARY KEY,
+    status VARCHAR(50) UNIQUE NOT NULL,-- Руководитель глобального ТЦ, Руководитель 
+регионального ТЦ,  Руководитель ТЦ, глобальный Куратор направления, региональный Куратор 
+направления, Куратор направления, Куратор проекта, Руководитель Проекта, Администратор Проекта, 
+Участник ТЦ
+    description TEXT
+);
+
+Таблица persons
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+person_id
+integer
+PRIMARY KEY 
+REFERENCES 
+actors(actor_id) 
+ON DELETE 
+CASCADE
+
+name
+character varying(100)
+NOT NULL
+Имя
+patronymic
+character varying(100)
+
+Отчество
+last_name
+character varying(100)
+
+Фамилия
+gender
+character varying(10)
+
+Пол
+birth_date
+date
+
+Дата рождения
+location_id
+integer
+REFERENCES 
+locations(location_id)
+Место нахождения
+personal_info
+text
+
+Информация о себе
+web_page
+character varying(255)
+
+Интернет-страница
+contact_info_id
+integer
+REFERENCES 
+contact_info(id)
+Контакты
+social_links_id
+integer
+REFERENCES 
+social_links(id)
+Социальные сети
+payment_info_id
+integer
+REFERENCES 
+payment_info(id)
+Банковские реквизиты
+passport_info_id
+integer
+REFERENCES 
+passport_info(id)
+
+inn
+character varying(12)
+
+ИНН
+snils
+character varying(15)
+
+СНИЛС
+attachment
+character varying(255)
+
+Вложения
+deleted_at
+TIMESTAMPTZ
+
+
+created_at
+timestamp with time zone
+DEFAULT 
+CURRENT_TIMESTAMP 
+NOT NULL
+
+updated_at
+timestamp with time zone
+DEFAULT 
+CURRENT_TIMESTAMP 
+NOT NULL
+
+created_by
+integer
+REFERENCES 
+actors(actor_id)
+
+updated_by
+integer
+REFERENCES 
+actors(actor_id)
+
+
+Таблица communities
+Наименование поля
+Формат поля
+Ограничение
+Описание
+community_id
+integer
+PRIMARY KEY REFERENCES 
+actors(actor_id)ON 
+DELETE CASCADE
+
+title
+character varying(200)
+NOT NULL
+Краткое название
+full_title
+character varying(300)
+
+Полное название
+participant_name
+character varying(100)
+
+Имя 
+представителя
+participant_lastname
+character varying(100)
+
+Фамилия 
+представителя
+location_id
+integer
+REFERENCES 
+locations(location_id)
+Место 
+нахождения
+info
+text
+
+Информация о 
+сообществе
+web_page
+character varying(255)
+
+Интернет-
+страница 
+сообщества
+contact_info_id
+integer
+REFERENCES 
+contact_info(id)
+Контакты
+social_links_id
+integer
+REFERENCES social_links(id)
+Социальные сети
+payment_info_id
+integer
+REFERENCES 
+payment_info(id)
+Банковские 
+реквизиты
+attachment
+character varying(255)
+
+Вложения
+deleted_at
+timestamp with time zone
+
+
+created_at
+timestamp with time zone
+DEFAULT 
+CURRENT_TIMESTAMP NOT 
+NULL
+
+updated_at
+timestamp with time zone
+DEFAULT 
+CURRENT_TIMESTAMP NOT 
+NULL
+
+created_by
+integer
+REFERENCES actors(actor_id)
+
+updated_by
+integer
+REFERENCES actors(actor_id)
+
+geom
+USER-DEFINED
+
+
+latitude
+numeric(10,8)
+
+
+longitude
+numeric(11,8)
+
+
+
+Таблица organizations
+Наименование поля
+Формат поля
+Ограничение
+Описание
+organization_id
+integer
+PRIMARY KEY REFERENCES 
+actors(actor_id)ON 
+DELETE CASCADE
+
+title
+character varying(200)
+NOT NULL
+Краткое название
+full_title
+character varying(300)
+
+Полное название
+staff_name
+character varying(100)
+
+Имя контактирующего 
+сотрудника
+staff_lastname
+character varying(100)
+
+Фамилия 
+контактирующего 
+сотрудника
+location_id
+integer
+REFERENCES 
+locations(location_id)
+Место нахождения
+dir_name
+character varying(100)
+
+Имя руководителя
+dir_lastname
+character varying(100)
+
+Фамилия руководителя
+ogrn
+character varying(13)
+
+ОГРН
+inn
+character varying(10)
+
+ИНН
+kpp
+character varying(9)
+
+КПП
+org_info
+text
+
+Информация об 
+организации
+web_page
+character varying(255)
+
+Интернет-страница 
+организации
+contact_info_id
+integer
+REFERENCES 
+contact_info(id)
+Контакты
+social_links_id
+integer
+REFERENCES 
+social_links(id)
+Социальные сети
+payment_info_id
+integer
+REFERENCES 
+payment_info(id)
+Банковские реквизиты
+attachment
+character varying(255)
+
+Вложения
+deleted_at
+timestamp with time zone
+
+
+created_at
+timestamp with time zone
+DEFAULT 
+CURRENT_TIMESTAMP 
+NOT NULL
+
+updated_at
+timestamp with time zone
+DEFAULT 
+CURRENT_TIMESTAMP 
+NOT NULL
+
+created_by
+integer
+REFERENCES 
+actors(actor_id)
+
+updated_by
+integer
+REFERENCES 
+actors(actor_id)
+
+geom
+USER-DEFINED
+
+
+latitude
+numeric(10,8)
+
+
+longitude
+numeric(11,8)
+
+
+
+-- Социальные сети
+CREATE TABLE social_links (
+    id SERIAL PRIMARY KEY,
+    platform VARCHAR(20) NOT NULL, -- vk, ok, tt, ig, fb, wa, max, vb
+    url VARCHAR(255) NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Платежная информация
+CREATE TABLE payment_info (
+    id SERIAL PRIMARY KEY,
+    bank_title VARCHAR(100) NOT NULL, -- наименование банка  
+    bank_bik VARCHAR(9) NOT NULL, -- БИК банка
+    bank_corr_account VARCHAR(20) NOT NULL, -- корреспондирующий счёт
+    bank_account VARCHAR(20) NOT NULL, -- расчётный счёт
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Контактная информация
+CREATE TABLE contact_info (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255), -- адрес электронной почты  
+    email _2 VARCHAR(255), -- альтернативный адрес электронной почты
+    phone_number VARCHAR(25), -- номер телефона         
+    phone_number_2 VARCHAR(25), -- альтернативный номер телефона
+    post_code VARCHAR(20), -- почтовый индекс
+    address TEXT, -- адрес
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Паспортные данные
+CREATE TABLE passport_info (
+    id SERIAL PRIMARY KEY,
+    pp_number VARCHAR(20), -- Номер паспорта
+    pp_date DATE, -- Дата выдачи паспорта
+    pp_auth VARCHAR(200), -- Кем выдан    
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+Таблица actor_current_statuses (текущие статусы Участников)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+
+actor_id
+integer
+NOT NULL 
+REFERENCES 
+actors(actor_id)ON 
+DELETE CASCADE
+Участник
+actor_status_id
+integer
+NOT NULL 
+REFERENCES 
+actor_statuses(id)
+Текущий статус Участника. Может 
+быть несколько значений.
+created_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_at
+timestamp with time 
+zone
+NOT NULL
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+
+Таблица actor_credentials
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+actor_id
+integer
+NOT NULL 
+REFERENCES 
+actors(actor_id)ON 
+DELETE CASCADE
+
+password_hash
+character varying(255)
+NOT NULL
+
+access_level
+character varying(20)
+NOT NULL
+Уровень доступа в системе
+created_at
+timestamp with time zone
+
+
+
+Таблица groups (группы Участников)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+group_id
+integer
+NOT NULL 
+SERIAL PRIMARY KEY
+group_type_id
+
+NOT NULL REFERENCES 
+group_types(id)
+Тип группы
+name
+character 
+varying(50)
+
+Название группы
+created_at
+timestamp with time 
+zone
+NOT NULL
+
+updated_at
+timestamp with time 
+zone
+NOT NULL
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+
+-- Типы групп
+CREATE TABLE group_types (
+    id SERIAL PRIMARY KEY,
+    entity_id INTEGER NOT NULL REFERENCES entities(entity_id)
+    type VARCHAR(20) NOT NULL,
+    description TEXT
+);
+INSERT INTO group_types (type, description) VALUES
+('project_group', 'группы в Проектах'),
+('project_group', 'группы в Событиях');
+
+
+Таблица groups_actors (Состав групп)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+group_id
+integer
+NOT NULL REFERENCES 
+groups(group_id) ON 
+DELETE CASCADE
+Группа
+actor_id
+integer
+NOT NULL REFERENCES 
+actors(actor_id) ON 
+DELETE CASCADE
+Участник в группе
+
+
+Таблица actors_directions (Направления Участников)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+actor_id
+integer
+NOT NULL REFERENCES 
+actors(actor_id)
+Участник
+direction_id
+integer
+NOT NULL REFERENCES 
+directions(direction_id)
+Направления, выбранные 
+Участником
+
+Таблица actors_events 
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+actor_id
+integer
+NOT NULL REFERENCES 
+actors(actor_id)
+Участник
+event_id
+integer
+NOT NULL REFERENCES 
+events(event_id)
+Событие, в котором 
+участвует
+
+Таблица actor_functions (функции Участников)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+actor_id
+integer
+NOT NULL REFERENCES 
+actors(actor_id)
+Участник
+function_id
+integer
+NOT NULL REFERENCES 
+functions(function_id)
+Функция (компетенция), 
+которую исполняет Участник
+function_level_id
+integer
+NOT NULL REFERENCES 
+function_levels(id)
+Уровень компетентности 
+Участника: любитель, 
+профессионал, эксперт
+priority
+integer
+
+
+is_active
+boolean
+
+
+
+Таблица actors_projects
+CREATE TABLE actors_projects (
+    actor_id integer NOT NULL REFERENCES actors(actor_id),
+    project_id integer NOT NULL REFERENCES projects(project_id),
+    actor_function_id integer REFERENCES actor_functions(id), -- Функция (компетенция) и уровень 
+компетентности Участника
+    created_at timestamptz NOT NULL,
+    updated_at timestamptz NOT NULL,
+    created_by integer,
+    updated_by integer,
+    PRIMARY KEY (actor_id, project_id)
+);
+
+«Гость» – не является Участником ТЦ. Может просматривать всю информацию на 
+главной станице на странице и из выпадающего списка меню «Главная», из 
+выпадающего списка меню «Новости», просматривать страницу projects.html 
+(меню «Проекты»), может просматривать Идеи (страница Ideas.html), 
+просматривать страницу resources.html, просматривать страницу events.html, 
+просматривать страницу services.html, просматривать страницу topics.html, 
+просматривать страницу HowItWorks.html;
+
+Статусы Участников:
+«Участник ТЦ» - дополнительно может создавать новый Проект (при этом, по 
+умолчанию, становится Автором создаваемого проекта), может быть приглашён в 
+Проект (становится Участником Проекта), может предложить Идею, может 
+предложить или запросить ресурс (материальный ресурс, финансовый ресурс, 
+локацию), может создавать новое событие, может быть приглашён в Событие, 
+может предлагать и запрашивать услуги, может получать информацию о 
+Руководителях, Кураторах и Участниках и отправлять им сообщения, может 
+создавать Темы. Может пользоваться функционалом боковых панелей, делать 
+заметки (по Проектам, Участникам, Идеям, Ресурсам, Событиям, Услугам, Темам), 
+отправлять сообщения, делать закладки (по Проектам, Участникам, Идеям, 
+Ресурсам, Событиям, Услугам, Темам), добавлять в избранное (Проекты, 
+Участников, Идеи, Ресурсы, События, Услуги, Темы), давать оценку (по Проектам, 
+Участникам, Идеям, Ресурсам, Событиям, Услугам, Темам).
+Все Участники ТЦ связаны со своим населённым пунктом, который должен быть в 
+обязательном порядке указан при регистрации Участника. В дальнейшем Участник 
+может изменить свой населённый пункт.;
+
+Участник проекта дополнительно может просматривать все страницы в том 
+проекте, участником которого он является;
+
+«Администратор проекта» дополнительно получает доступ к контактным данным 
+(Имя, Отчество, Фамилия, телефон, email) Участников того проекта, 
+Администратором которого он назначен. Может создавать Задачи на доске 
+Проекта, Администратором которого он назначен;
+
+«Руководитель проекта» дополнительно может редактировать и добавлять контент 
+на всех страницах проекта, руководителем которого он является. Может назначать 
+любого Участника ТЦ Куратором своего проекта (статус Куратор Проекта). Если в 
+данном регионе в данном направлении назначено несколько Кураторов 
+направления (в разных населённых пунктах региона), то Руководитель проекта 
+может выбрать любого Куратора направления или регионального Куратора 
+направления для своего Проекта, и тогда права Участника проекта в данном 
+Проекте имеются только у выбранного Куратора направления или регионального 
+Куратора направления. По умолчанию Куратором направления;
+
+«Куратор Проекта» обладает правами Участника проекта и дополнительно 
+получает доступ к контактным данным (Имя, Отчество, Фамилия, телефон, email) 
+Руководителя проекта, Куратором которого он назначен. При запросе проверки 
+Проекта может ставить отметку «проверка пройдена» или «проверка не 
+пройдена». Может приостановить (статус «Приостановлено») Проект;
+
+«Куратор направления» назначается в своём населённом пункте Руководителем ТЦ 
+или региональным Куратором направления. Обладает правами Участника любого 
+проекта, создаваемого (созданного) в том творческом направлении, куратором 
+которого он является. Если в данном населённом пункте и в данном направлении 
+назначено несколько кураторов, то Руководитель проекта может выбрать Куратора 
+направления для своего Проекта, и тогда права Участника проекта в данном 
+Проекте имеются только у выбранного Куратора творческого направления. Если в 
+данном населённом пункте и в данном направлении назначен только один Куратор 
+направления, то Руководитель проекта не может выбрать сам Куратора 
+направления, и Куратор направления является выбранным по умолчанию. 
+Выбранный куратор направления дополнительно получает доступ к контактным 
+данным (Имя, Отчество, Фамилия, телефон, email) Руководителя проекта, 
+создаваемого (созданного) в том творческом направлении, куратором которого он 
+является. При запросе проверки Проекта может ставить отметку «проверка 
+пройдена» или «проверка не пройдена». Может приостановить (статус 
+«Приостановлено») Проект. Назначение Куратора направления может быть 
+отменено совместным решением Руководителя ТЦ и регионального Куратора 
+направления;
+
+«Руководитель ТЦ» обладает правами «Участник ТЦ». Обладает правами Участника 
+проекта в отношении всех проектов в своём населённом пункте. Назначает и 
+отменяет назначение Кураторов направления в своём населённом пункте. При 
+отсутствии куратора на каком-либо направлении, сам исполняет функции Куратора 
+направления. Дополнительно получает доступ к контактным данным (Имя, 
+Отчество, Фамилия, телефон, email) всех Руководителей проектов, создаваемых в 
+том населённом пункте, Руководителем ТЦ которого он является. Может 
+приостановить (статус «Приостановлено») Проект. Назначает или совместно с 
+региональным Куратором направления отменяет назначение Куратора 
+направления в своём населённом пункте;
+
+«Руководитель регионального ТЦ» обладает правами «Участник ТЦ». Назначает и 
+отменяет назначение (совместным решением с глобальным Куратором 
+направления) региональных Кураторов направления в своём регионе. При 
+отсутствии регионального Куратора направления на каком-либо направлении, сам 
+становится временно региональным Куратором направления. При отсутствии 
+Руководителя ТЦ в каком-либо населённом пункте в своём регионе, сам становится 
+временно Руководителем ТЦ в данном населённом пункте. Дополнительно 
+получает доступ к контактным данным (Имя, Отчество, Фамилия, телефон, email) 
+всех Руководителей ТЦ в своём регионе, региональных Кураторов направлений, 
+Кураторов направлений.
+
+«региональный Куратор направления» курирует своё творческое направление в 
+регионе. Назначается в своём регионе региональным Руководителем ТЦ или 
+глобальным Куратором направления. Обладает в своём регионе правами 
+Участника любого проекта, создаваемого (созданного) в том творческом 
+направлении, куратором которого он является. При отсутствии Куратора 
+направления (в определённом направлении) в населённом пункте своего региона, 
+Выбранный куратор направления дополнительно получает доступ к контактным 
+данным (Имя, Отчество, Фамилия, телефон, email) Руководителя проекта, 
+создаваемого (созданного) в том творческом направлении, куратором которого он 
+является. При запросе проверки Проекта может ставить отметку «проверка 
+пройдена» или «проверка не пройдена». Может приостановить (статус 
+«Приостановлено») Проект. Назначение Куратора направления может быть 
+отменено совместным решением Руководителя ТЦ и регионального Куратора 
+направления;

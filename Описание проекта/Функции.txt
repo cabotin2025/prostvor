@@ -1,0 +1,47 @@
+Функции.
+Таблица functions
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+function_id
+integer(32)
+NOT NULL
+SERIAL PRIMARY KEY
+title
+character 
+varying(100)
+NOT NULL
+Название исполняемой функции 
+(компетенции)
+description
+text
+
+Описание исполняемой функции 
+(компетенции)
+keywords
+text
+
+Ключевые слова для поиска
+
+Таблица function_levels
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer(32)
+NOT NULL
+SERIAL PRIMARY KEY
+level
+VARCHAR(20)
+NOT NULL
+“любитель”, “профессионал”, 
+“эксперт”
+description
+TEXT
+
+
+

@@ -1,0 +1,607 @@
+Запросы и Предложения
+
+ЗАПРОСЫ (requests).
+Тип 
+Описание
+Запрос на предоставление 
+ресурса
+это процесс обращения одного Участника (от себя, от Проекта, от 
+События) к другому на предмет предоставления ресурса.
+Запрос на предоставление 
+услуги
+это процесс обращения одного Участника (от себя, от Проекта, от 
+События) к другому на предмет предоставления услуги.
+Запрос на раскрытие идеи
+это процесс обращения одного Участника (от себя, от Проекта, от 
+События) к другому на предмет раскрытия скрытого содержания Идеи.
+Запрос функции
+Запрос на исполнение какой-либо функции в Проекте или Событии, 
+которую Участник ранее не заявлял.
+Запрос статуса в Проекте или 
+Событии
+Участник может подать запрос, чтобы стать Руководителем Проекта, 
+Куратором Проекта, Администратором Проекта или Администратором 
+События, если в Проекте или Событии отсутствуют данные статусы.
+Запрос статуса в Проекте или 
+Событии
+Участник может подать запрос Руководителю глобального ТЦ, 
+Руководителю регионального ТЦ,  Руководителю ТЦ, чтобы стать 
+Куратором направления в соответствующем ТЦ, если в Проекте или 
+Событии отсутствуют данные статусы.
+
+
+Таблица requests
+CREATE TABLE requests (
+    request_id SERIAL PRIMARY KEY,
+    requester_id INTEGER NOT NULL REFERENCES actors(actor_id),
+    request_type_id INTEGER NOT NULL REFERENCES request_types(id),
+    request_status_id INTEGER NOT NULL REFERENCES request_statuses(id) 
+DEFAULT 1,
+    
+    -- Объект запроса
+    entity_id INTEGER NOT NULL REFERENCES entities(entity_id),
+    
+        
+    -- Время
+    desired_start_date DATE,
+    desired_end_date DATE,
+    desired_start_time TIME,
+    desired_end_time TIME,
+    
+   
+    -- Контекст
+    project_id INTEGER REFERENCES projects(project_id),
+    event_id INTEGER REFERENCES events(event_id),
+    
+    -- Доставка/исполнение
+    delivery_method VARCHAR(50),
+    urgency_level VARCHAR(20) DEFAULT 'normal' CHECK (urgency_level IN 
+('low', 'normal', 'high', 'urgent'))
+
+    
+    -- Системные поля
+    submitted_at TIMESTAMP DEFAULT NOW(),
+    reviewed_at TIMESTAMP,
+    responded_at TIMESTAMP,
+    reviewed_by INTEGER REFERENCES actors(actor_id),
+    
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW(),
+    
+    -- Ограничения
+    CONSTRAINT chk_dates CHECK (
+        (desired_start_date <= desired_end_date) OR 
+        (desired_end_date IS NULL)
+    ),
+    CONSTRAINT chk_times CHECK (
+        (desired_start_time <= desired_end_time) OR
+        (desired_end_time IS NULL) OR
+        (desired_start_time IS NULL)
+    )
+);
+
+-- Индексы
+CREATE INDEX idx_requests_requester ON requests(requester_id);
+CREATE INDEX idx_requests_status ON requests(request_status_id);
+CREATE INDEX idx_requests_entity ON requests(entity_id);
+CREATE INDEX idx_requests_dates ON requests(desired_start_date, 
+desired_end_date);
+CREATE INDEX idx_requests_created ON requests(created_at DESC);
+
+-- Добавление комментариев к таблице и полям
+COMMENT ON TABLE requests IS 'Запросы участников на ресурсы, идеи, услуги, 
+функции и статусы';
+COMMENT ON COLUMN requests.request_terms IS 'Особые условия, предложенные 
+запрашивающим';
+
+Таблица request_types
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+
+type
+character varying(20)
+NOT NULL
+
+description
+TEXT
+NOT NULL
+
+
+" id"	"type"				"description"
+1	"локация"			"Запрос на использование площадки/локации"
+2	"материальный ресурс"	"Запрос материального ресурса"
+3	"финансовый ресурс"	"Запрос финансового ресурса"
+4	"услуга"			"Запрос услуги"
+5	"идея"				"Запрос идеи"
+6	"функция"		"Запрос на выполнение функции в Проекте или Событии"
+7 	"статус"			"Запрос статуса Руководитель глобального ТЦ, 
+Руководитель регионального ТЦ, Руководитель ТЦ, Куратор направления, Куратор проекта, 
+Администратор Проекта, Руководитель ТЦ"
+
+request_statuses
+id	status			description
+1	действующий		Запрос активен и ожидает выполнения
+2	приостановлен	Запрос временно приостановлен
+3	отменён		Запрос отменен
+4	завершён		Запрос завершен (есть договор)
+5	удалён		Запрос удалён
+Каждый участник ТЦ (со статусом actor_statuses.id не равным «0») может создать запрос 
+(request) на предоставление одного из ресурсов finresources, matresources, venues (далее 
+«ресурсы»). В запросе Участник ТЦ, может выбрать один или несколько вариантов 
+предложения ресурса (из таблицы offering_terms), может указать дату и интервал времени 
+для пользования ресурсом (если требуется временное предоставление), предложить свою 
+цену (если продаётся или временно предоставляется за плату), может предложить свои 
+условия (request_terms) или выразить согласие (requester_approval) с предложенными 
+условиями владельца ресурса. Руководитель или Администратор Проекта (со статусом 
+actor_status_id равным «4» или «5») в запросе может указать название Проекта (если 
+данный ресурс будет использоваться для Проекта). Автор или Администратор события в 
+запросе может указать название События (если данный ресурс будет использоваться для 
+События)
+Запрос направляется владельцу ресурса. Владелец ресурса может приять запрос (accept) 
+или отказать (reject). При согласии сторон создаётся Договор (contract_id). В Договор  
+включаются (копируются) все условия владельца ресурса (offering_term_id, special_terms, 
+cost, currency), которые выбрал Участник в своём запросе, отметка о согласии 
+(requester_approval) с условиями Владельца и (если нет отметки о согласии) свои условия 
+(request_terms) по каждому выбранному offering_terms. Владелец, в свою очередь, при 
+получении запроса на предоставление ресурса может сразу выразить согласие 
+(owner_approval) по каждому выбранному Участником offering_terms или скорректировать 
+special_terms и cost. Если обе стороны согласны с условиями, то создаётся запись 
+(contract_id) в таблице contracts, включающая все согласованные сторонами условия.
+Аналогично каждый участник ТЦ (со статусом actor_status_id не равным «0») может 
+создать запрос (reques) на предоставление услуги (services). 
+Аналогично каждый участник ТЦ (со статусом actor_status_id не равным «0») может 
+создать запрос (reques) на предоставление Идеи (ideas).
+Начиная с этапа формирования ('formation') и до завершения ('completed') Проекта или 
+События необходимо предусмотреть возможность определения потребности в функциях, 
+ресурсах (материальных ресурсах, финансовых ресурсах, локациях) и услугах. Именно на 
+основании информации о потребности, формируются автоматические запросы от 
+Проектов и Событий.
+После инициирования Проекта или События сразу осуществляется переход в статус 
+'formation' . При переходе к формированию (статус 'formation') появляется возможность 
+формировать потребность. А запрос формируется только при определённых действиях 
+(например: нажатие кнопки "Запросить"). В ходе работы над Проектом или Событием 
+может появляться какая-либо потребность и отменяться ('cancelled'). Если появились 
+какие-либо потребности, то при определённом действии (например: нажатие кнопки 
+"Запросить") формируется запрос только на вновь добавленные потребности. Если, в ходе 
+работы над Проектом или Событием, выяснилось, что потребности в чём либо уже нет, то 
+ранее сформированный соответствующий запрос отменяется.
+Следующее ТЗ: В Подсобытиях также нужно предусмотреть список потребностей. Но в 
+отличие от Проектов и Событий список потребностей в Подсобытии - это просто перечень, 
+того, что нужно для Подсобытия без каких-либо запросов. В список потребностей могут 
+быть включены Участники, Группы, материальные ресурсы, финансовые ресурсы, 
+локации, услуги. Подсобытия находятся внутри Проектов и Событий и поэтому список 
+потребностей в Подсобытии формируется либо из того, что уже имеется в Проекте или 
+Событии, либо просто прямым добавлением в список произвольных записей. Например: 
+Участниками События "Свадьба" являются, в том числе, Участники ТЦ с псевдонимами: 
+Алиса, Vovva, Leica, Людмила. В 14:30 -15:00 запланировано Подсобытие "Регистрация". В 
+этом Подсобытии участвуют Алиса, Vovva, Leica и ещё Ирина и Фро, не являющиеся 
+Участниками ТЦ. Мы их записываем как участников Подсобытия без какой-либо привязки 
+к чему-либо. Также, в данном Подсобытии участвует группа "Организаторы", уже 
+сформированная в Событии "Свадьба". Для Подсобытия "Регистрация" нам понадобятся 
+кольца, вино, цветы, продукты. Мы их также просто записываем как материальные 
+ресурсы без какой-либо привязки к чему-либо. Чтобы не забыть, записываем, что нам 
+нужно 5 000,00 р. на букет, 50 000,00 р. на кольца, 20 000,00 на аренду авто (финансовые 
+ресурсы), и аренда автомобиля (как услуга). Добавляем в список потребностей этого 
+Подсобытия локацию "Дворец бракосочетания", которая также не является локацией из 
+базы данных. А в другом Подсобытии "Подготовка зала" участвуют Участник ТЦ Людмила 
+(оформитель) и Дядя Фёдор, который не является Участником ТЦ. Следовательно в список 
+потребностей данного Подсобытия мы вносим Людмилу как участника События "Свадьба" 
+и дядю Фёдора в виде произвольной записи без какой-либо привязки к чему-либо. В 
+данном подсобытии мы используем локацию "Ресторан «Ковбой»" из перечня локаций от 
+Участников ТЦ (из базы данных). В следующем Подсобытии "Банкет" нам понадобятся 
+такие материальные ресурсы как Акустическая гитара, Призы, Костюмы, Маркеры, Доска, 
+которые мы вносим в список потребностей произвольно и гармонь, которую мы получили 
+по запросу от Участника ТЦ. В интерфейсе каждая запись потребности начинается с 
+соответствующей иконки (представляющей собой шестигранник с соответствующей 
+буквой (A (участник), M (материальный ресурс), F (финансовый ресурс), L (локация), G 
+(группа), S (услуга), и соответствующего цвета). Нужна таблица, содержащая информацию 
+об иконке (буква, цвет) и ссылки на иконки, представляющие собой шестигранник с 
+соответствующей буквой (A (участник), M (материальный ресурс), F (финансовый ресурс), L 
+(локация), G (группа), S (услуга), T (тема), i (идея) и соответствующего цвета. Перед 
+реализацией ТЗ необходимо проанализировать существующую базу данных и проверить 
+логику ТЗ. Перед началом реализации необходимо уточнить все спорные или непонятные 
+моменты.
+Пример 1: Добавление потребностей для подсобытия "Регистрация"
+sql
+-- Добавляем участников из события
+SELECT add_need_from_entity(1, 'actor', 'actors', 101, 1); -- Алиса
+SELECT add_need_from_entity(1, 'actor', 'actors', 102, 1); -- Vovva
+SELECT add_need_from_entity(1, 'actor', 'actors', 103, 1); -- Leica
+
+-- Добавляем произвольных участников (не из БД)
+SELECT add_custom_need(1, 'actor', 'Ирина', NULL, 1);
+SELECT add_custom_need(1, 'actor', 'Фро', NULL, 1);
+
+-- Добавляем группу из события
+SELECT add_need_from_entity(1, 'group', 'groups', 5, 1); -- Организаторы
+
+-- Добавляем произвольные материальные ресурсы
+SELECT add_custom_need(1, 'matresource', 'Кольца', 'Обручальные кольца', 1, 
+2, 'шт');
+SELECT add_custom_need(1, 'matresource', 'Вино', 'Шампанское', 1, 3, 'бут');
+SELECT add_custom_need(1, 'matresource', 'Цветы', 'Букет невесты', 1, 1, 
+'шт');
+SELECT add_custom_need(1, 'matresource', 'Продукты', 'Для фуршета', 1, NULL, 
+NULL);
+
+-- Добавляем финансовые потребности
+SELECT add_custom_need(1, 'finresource', 'Букет', NULL, 1, 
+                      NULL, NULL, 5000.00, (SELECT id FROM currency WHERE 
+code = 'RUB'));
+SELECT add_custom_need(1, 'finresource', 'Кольца', NULL, 1, 
+                      NULL, NULL, 50000.00, (SELECT id FROM currency WHERE 
+code = 'RUB'));
+SELECT add_custom_need(1, 'finresource', 'Аренда авто', NULL, 1, 
+                      NULL, NULL, 20000.00, (SELECT id FROM currency WHERE 
+code = 'RUB'));
+
+-- Добавляем услугу
+SELECT add_custom_need(1, 'service', 'Аренда автомобиля', 'Лимузин', 1);
+
+-- Добавляем локацию (произвольную)
+SELECT add_custom_need(1, 'venue', 'Дворец бракосочетания', 
+                      'Центральный ЗАГС', 1, NULL, NULL, NULL, NULL, 
+                      'ул. Ленина, 1');
+
+
+ПРЕДЛОЖЕНИЯ (offers).
+Тип 
+Описание
+Предложение ресурса
+это активный процесс обращения Участника к Проекту, к Событию с 
+предложением ресурса.
+Предложение услуги
+это активный процесс обращения Участника к Проекту, к Событию с 
+предложением предоставления услуг.
+Предложение участия в 
+Проекте или Событии
+это процесс обращения Руководителя Проекта (projects.director_id) или 
+Автора События (events. author_id) к Участнику с предложением участия 
+в Проекте или Событии для исполнения определённой Функции 
+(компетенции) с определённым уровнем компетентности.
+Предложение статуса в 
+Проекте
+Направляется Руководителем Проекта (projects.director_id). Содержит 
+предложение стать Руководителем Проекта, Куратором Проекта или 
+Администратором Проекта
+Предложение статуса в 
+Событии
+Направляется Автором События (events. author_id). Содержит 
+предложение стать Администратором События.
+Предложение статуса Куратор 
+направления
+Может направлять Руководитель глобального ТЦ, Руководитель 
+регионального ТЦ,  Руководитель ТЦ любому участнику ТЦ предложение 
+стать Куратором направления соответствующего ТЦ (Творческого центра)
+
+Таблица offers
+CREATE TABLE offers (
+    offer_id SERIAL PRIMARY KEY,
+    offerer_id INTEGER NOT NULL REFERENCES actors(actor_id),
+    offer_type_id INTEGER NOT NULL REFERENCES offer_types(id),
+    offer_status_id INTEGER NOT NULL REFERENCES offer_statuses(id) DEFAULT 1,
+    
+    -- Что предлагается
+    entity_id INTEGER NOT NULL REFERENCES entities(entity_id),
+        
+    -- Условия
+    offering_term_id INTEGER REFERENCES offering_terms(id),
+    quantity_available DECIMAL,
+    cost DECIMAL(15,2),
+    currency_id INTEGER REFERENCES currency(id),
+    
+    -- Время доступности
+    availability_start DATE,
+    availability_end DATE,
+    
+    -- Особые условия
+    special_terms TEXT,
+    owner_approval BOOLEAN DEFAULT FALSE,
+    
+    -- География
+    location_id INTEGER REFERENCES locations(id),
+    is_global BOOLEAN DEFAULT FALSE,
+    delivery_available BOOLEAN DEFAULT FALSE,
+    
+    -- Целевая аудитория
+    target_project_id INTEGER REFERENCES projects(project_id),
+    target_event_id INTEGER REFERENCES events(event_id),
+    target_actor_type_id INTEGER REFERENCES actor_types(id),
+    
+    -- Системные поля
+    published_at TIMESTAMP DEFAULT NOW(),
+    expires_at TIMESTAMP DEFAULT (NOW() + INTERVAL '90 days'),
+    views_count INTEGER DEFAULT 0,
+    response_count INTEGER DEFAULT 0,
+    
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW(),
+    
+    -- Ограничения
+    CONSTRAINT chk_availability_dates CHECK (
+        (availability_start <= availability_end) OR
+        (availability_end IS NULL)
+    )
+);
+
+-- Индексы
+CREATE INDEX idx_offers_offerer ON offers(offerer_id);
+CREATE INDEX idx_offers_status ON offers(offer_status_id);
+CREATE INDEX idx_offers_entity ON offers(entity_id);
+CREATE INDEX idx_offers_location ON offers(location_id) WHERE location_id IS 
+NOT NULL;
+CREATE INDEX idx_offers_expires ON offers(expires_at) WHERE offer_status_id = 
+1;
+
+Таблица offer_types
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+type
+character varying(20)
+NOT NULL
+
+description
+TEXT
+NOT NULL
+
+
+" id"	"type"				"description"
+1	"локация"			"Предложение площадки/локации"
+2	"материальный ресурс"	"Предложение материального ресурса"
+3	"финансовый ресурс"	"Предложение финансового ресурса"
+4	"услуга"			"Предложение услуги"
+5	"идея"				"Предложение идеи"
+6	"функция"		"Предложение выполнения функции в Проекте или Событии "
+7	"статус"			"Предложение статуса Руководитель глобального ТЦ, 
+Руководитель регионального ТЦ, Руководитель ТЦ, Куратор направления, Куратор проекта, 
+Администратор Проекта, Руководитель ТЦ"
+
+Таблица offering_terms
+CREATE TABLE offering_terms (
+    id SERIAL PRIMARY KEY,
+    code VARCHAR(50) NOT NULL UNIQUE,
+    name VARCHAR(100) NOT NULL,
+    is_paid BOOLEAN NOT NULL,
+    is_temporary BOOLEAN NOT NULL
+);
+
+"id"	"code"			"name"				"is_paid"	"is_temporary"
+1	"sale"			"Продажа"				true			false
+2	"free_transfer"	"Безвозмездная передача"		false			false
+3	"temporary_free"	"Временное предоставление безвозмездно"	false	true
+4	"temporary_paid"	"Временное предоставление за плату"	true		true
+
+
+Таблица offer_statuses
+id	status			description
+1	действующее		Предложение активно и ожидает выполнения
+2	приостановлено	Предложение временно приостановлено
+3	отменено		Предложение отменено
+4	завершено		Предложение завершено (есть договор)
+5	удалено		Предложение удалено
+
+Таблица actors_offers (Все предложения Участников)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+offer_id
+integer
+NOT NULL
+
+actor_id
+integer
+NOT NULL
+
+
+
+Таблица negotiations
+CREATE TABLE negotiations (
+    negotiation_id SERIAL PRIMARY KEY,
+    
+    -- Связи
+    request_id INTEGER REFERENCES requests(request_id),
+    offer_id INTEGER REFERENCES offers(offer_id),
+    
+    -- Участники
+    initiator_id INTEGER NOT NULL REFERENCES actors(actor_id),
+    counterparty_id INTEGER NOT NULL REFERENCES actors(actor_id),
+    
+    -- Статус
+    negotiation_status_id INTEGER NOT NULL REFERENCES 
+negotiation_statuses(id) DEFAULT 1,
+    
+    -- Предлагаемые условия
+    proposed_terms TEXT,
+    proposed_cost DECIMAL(15,2),
+    proposed_currency_id INTEGER REFERENCES currency(id),
+    proposed_start_date DATE,
+    proposed_end_date DATE,
+    
+    -- Ответы
+    initiator_approval BOOLEAN DEFAULT FALSE,
+    counterparty_approval BOOLEAN DEFAULT FALSE,
+    
+    -- Результат
+    result VARCHAR(20) CHECK (result IN ('принято', 'отклонено', 'встречное 
+предложение', 'срок действия истек', 'отменено')),
+    
+    -- История
+    messages JSONB DEFAULT '[]',
+    changes_history JSONB DEFAULT '[]', -- История изменений условий
+    
+    -- Время
+    last_message_at TIMESTAMP,
+    deadline TIMESTAMP,
+    
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW(),
+    
+    -- Ограничения
+    CONSTRAINT chk_negotiation_source CHECK (
+        (request_id IS NOT NULL AND offer_id IS NULL) OR
+        (request_id IS NULL AND offer_id IS NOT NULL) OR
+        (request_id IS NOT NULL AND offer_id IS NOT NULL)
+    ),
+    CONSTRAINT chk_approval_result CHECK (
+        (result = 'принято' AND initiator_approval = TRUE AND 
+counterparty_approval = TRUE) OR
+        (result != 'принято')
+    )
+);
+
+-- Индексы
+CREATE INDEX idx_negotiations_request ON negotiations(request_id) WHERE 
+request_id IS NOT NULL;
+CREATE INDEX idx_negotiations_offer ON negotiations(offer_id) WHERE offer_id 
+IS NOT NULL;
+CREATE INDEX idx_negotiations_parties ON negotiations(initiator_id, 
+counterparty_id);
+CREATE INDEX idx_negotiations_status ON negotiations(negotiation_status_id);
+CREATE INDEX idx_negotiations_result ON negotiations(result) WHERE result IS 
+NOT NULL;
+
+--1. Переговоры по ЗАПРОСУ (инициатор = requester)
+--2. Переговоры по ПРЕДЛОЖЕНИЮ (инициатор = offerer)
+--3. Переговоры "запрос ? предложение" (нужна связь с ОБОИМИ)
+
+Таблица negotiation_statuses
+id	status			description
+1	в процессе		Переговоры идут
+2	приостановлено	Переговоры приостановлены
+3	завершено		Переговоры завершились
+4	удалено		Переговоры могут быть удалены
+
+
+Таблица request_offering_terms
+CREATE TABLE request_offering_terms (
+    request_id INTEGER NOT NULL REFERENCES requests(request_id) ON DELETE 
+CASCADE,
+    offering_term_id INTEGER NOT NULL REFERENCES offering_terms(id),
+    requested_quantity DECIMAL,
+    requested_cost DECIMAL(15,2),
+    currency_id INTEGER REFERENCES currency(id),
+    requester_approval BOOLEAN DEFAULT FALSE,
+    request_terms TEXT,
+    PRIMARY KEY (request_id, offering_term_id)
+);
+
+Таблица contracts
+CREATE TABLE contracts (
+    contract_id SERIAL PRIMARY KEY,
+    
+    -- Ссылка на переговоры, которые привели к договору
+    negotiation_id INTEGER NOT NULL UNIQUE REFERENCES 
+negotiations(negotiation_id),
+    
+    -- Основная информация о договорённости
+    agreement_title VARCHAR(200) NOT NULL,
+    agreement_summary TEXT,
+    
+    -- Тип договорённости (для статистики/фильтрации)
+    agreement_type VARCHAR(50) NOT NULL CHECK (
+        agreement_type IN ('resource', 'service', 'function', 'status', 
+'idea')
+    ),
+    
+    -- Стороны договора
+    party_a_id INTEGER NOT NULL REFERENCES actors(actor_id),
+    party_b_id INTEGER NOT NULL REFERENCES actors(actor_id),
+    
+    -- Краткие условия (те, что были согласованы в negotiations)
+    agreed_terms TEXT,
+    agreed_cost DECIMAL(15,2),
+    agreed_currency_id INTEGER REFERENCES currency(id),
+    
+    -- Сроки выполнения (если есть)
+    agreed_start_date DATE,
+    agreed_end_date DATE,
+    
+    -- Статус исполнения
+    fulfillment_status VARCHAR(20) DEFAULT 'pending' CHECK (
+        fulfillment_status IN ('в процессе', 'завершено', 'отменено')
+    ),
+    
+    -- Системные поля
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW(),
+    
+    -- Ограничения
+    CONSTRAINT chk_parties_different CHECK (party_a_id != party_b_id),
+    CONSTRAINT chk_dates CHECK (
+        (agreed_start_date <= agreed_end_date) OR
+        (agreed_end_date IS NULL)
+    )
+);
+
+-- Индексы
+CREATE INDEX idx_contracts_parties ON contracts(party_a_id, party_b_id);
+CREATE INDEX idx_contracts_fulfillment ON contracts(fulfillment_status);
+CREATE INDEX idx_contracts_negotiation ON contracts(negotiation_id);
+
+?? ЛОГИКА ДЕЙСТВИЙ (Workflow):
+1. Создание ЗАПРОСА:
+text
+Участник ? Нужен ресурс/услуга ? 
+1. Выбирает тип запроса (request_type)
+2. Указывает что нужно (entity_type + entity_id)
+3. Выбирает условия (offering_term)
+4. Указывает желаемые даты/цену
+5. (Опционально) свои условия (request_terms)
+6. Отправляет владельцу/публикует
+2. Создание ПРЕДЛОЖЕНИЯ:
+text
+Участник ? Есть ресурс/услуга ? 
+1. Выбирает тип предложения (offer_type)
+2. Указывает что предлагает (entity_type + entity_id)
+3. Выбирает условия (offering_term)
+4. Указывает доступность/цену
+5. (Опционально) особые условия (special_terms)
+6. Публикует (всем/проекту/событию)
+3. Процесс ПЕРЕГОВОРОВ:
+text
+Сценарий A (от запроса):
+Запрос ? Найдены предложения ? Создаётся negotiation с request_id
+? Участники обсуждают ? Корректируют условия ? Достигают соглашения
+
+Сценарий B (от предложения):
+Предложение ? Найдены запросы ? Создаётся negotiation с offer_id
+? Участники обсуждают ? Корректируют условия ? Достигают соглашения
+
+Сценарий C (прямое соответствие):
+Запрос ? Предложение ? Создаётся negotiation с request_id AND offer_id
+? Автоматическое сопоставление условий ? Быстрое соглашение
+
+АВТОМАТИЧЕСКИ создаётся СОГЛАШЕНИЕ (contract)
+   - Это просто факт договорённости
+Статус исходных запросов/предложений меняется на "завершён"
+
+4. Статусы и переходы:
+text
+ЗАПРОСЫ:
+1 (действующий) ? 2 (приостановлен) [владелец/автор]
+1 ? 3 (отменён) [автор]
+1 ? 4 (завершён) [при создании контракта]
+1,2,3 ? 5 (удалён) [система/автор]
+
+ПРЕДЛОЖЕНИЯ: аналогично
+
+ПЕРЕГОВОРЫ:
+1 (в процессе) ? 2 (приостановлено) [любая сторона]
+1 ? 3 (завершено) [при согласии/отказе]
+1,2 ? 4 (удалено) [система/стороны]
+

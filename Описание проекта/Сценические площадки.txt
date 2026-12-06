@@ -1,0 +1,383 @@
+Сценические площадки.
+Таблица stages
+Наименование поля
+Формат поля
+Ограничение
+Описание
+stage_id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+title
+character varying
+
+
+full_title
+character varying
+
+
+stage_type_id
+integer
+REFERENCES 
+stage_types(id)
+
+stage_architecture_id
+integer
+REFERENCES 
+stage_architecture(id)
+
+stage_mobility_id
+integer
+REFERENCES 
+stage_mobility(id)
+
+capacity
+integer
+
+Вместимость (количество 
+мест в зале)
+width
+numeric
+
+ширина
+depth
+numeric
+
+глубина
+height
+numeric
+
+высота
+description
+text
+
+описание
+location_id
+integer
+REFERENCES 
+locations(id)
+Населённый пункт
+attachment
+character varying
+
+
+deleted_at
+timestamp with time 
+zone
+
+
+created_at
+timestamp with time 
+zone
+
+
+updated_at
+timestamp with time 
+zone
+
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+geom
+USER-DEFINED
+
+
+latitude
+numeric
+
+
+longitude
+numeric
+
+
+
+Таблица stage_types
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+type
+character varying
+NOT NULL
+Тип площадки: театральная, концертная, 
+многофункциональная
+
+Таблица stage_architecture
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+type
+character varying
+NOT NULL
+просцениум (сцена коробка), амфитеатр 
+(открытая сцена), трансформирующаяся 
+сцена, black box (закрытый "черный ящик")
+
+Таблица stage_mobility
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+mobility
+character varying
+NOT NULL
+стационарная, выездная (мобильная), 
+пространственная
+
+Таблица stage_video_set
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+stage_id
+integer
+NOT NULL REFERENCES 
+stages(id)
+
+stage_video_id
+integer
+NOT NULL REFERENCES 
+stage_video(id)
+
+
+Таблица stage_video
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+
+title
+character varying
+NOT NULL
+
+description
+text
+
+Описание
+attachment
+character varying
+
+
+created_at
+timestamp with time 
+zone
+
+
+updated_at
+timestamp with time 
+zone
+
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+
+
+Таблица stage_light_set
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+stage_id
+integer
+NOT NULL REFERENCES 
+stages(id)
+
+stage_light_id
+integer
+NOT NULL REFERENCES 
+stage_light(id)
+
+
+Таблица stage_light
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+
+title
+character varying
+NOT NULL
+
+description
+text
+
+Описание
+attachment
+character varying
+
+
+created_at
+timestamp with time 
+zone
+
+
+updated_at
+timestamp with time 
+zone
+
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+
+Таблица stage_effect_set
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+stage_id
+integer
+NOT NULL REFERENCES 
+stages(id)
+
+stage_effects_id
+integer
+NOT NULL REFERENCES 
+stage_effects(id)
+
+
+
+Таблица stage_effects
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+
+title
+character varying
+NOT NULL
+
+description
+text
+
+Описание
+attachment
+character varying
+
+
+created_at
+timestamp with time 
+zone
+
+
+updated_at
+timestamp with time 
+zone
+
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+
+
+Таблица stage_audio_set
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+stage_id
+integer
+NOT NULL REFERENCES 
+stages(id)
+
+stage_audio_id
+integer
+NOT NULL REFERENCES 
+stage_audio(id)
+
+
+Таблица stage_audio
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+
+title
+character varying
+NOT NULL
+
+description
+text
+
+Описание
+attachment
+character varying
+
+
+created_at
+timestamp with time 
+zone
+
+
+updated_at
+timestamp with time 
+zone
+
+
+created_by
+integer
+
+
+updated_by
+integer
+
+
+

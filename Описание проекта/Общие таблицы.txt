@@ -1,0 +1,141 @@
+Валюта:
+
+-- Таблица валют (первая, без зависимостей)
+CREATE TABLE currency (
+    id SERIAL PRIMARY KEY,
+    code VARCHAR(4) UNIQUE NOT NULL,
+    name VARCHAR(50) NOT NULL,
+    symbol VARCHAR(10),
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+); 
+
+-- Создаём индекс для быстрого поиска по коду
+CREATE INDEX idx_currency_code ON currency(code);
+INSERT INTO currency (code, name, symbol) VALUES
+('RUB', 'Российский рубль', '?'),
+('USD', 'Доллар США', '$'),
+('EUR', 'Евро', '€'),
+('CON', 'Коин', '¤'),
+ ('GBP', 'Фунт стерлингов', '?'),
+('CNY', 'Китайский юань', '?'),
+('JPY', 'Японская иена', '?'),
+('CHF', 'Швейцарский франк', 'Fr'),
+;
+
+
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+entity_id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+table
+character varying(20)
+
+Названия таблиц: matresources, venues, 
+finresources, events, actors, projects, services, ideas, 
+topics, templates
+name
+character varying(50)
+
+Названия читаемые:  Материальные ресурсы, 
+Площадки, Финансовые ресурсы, События, 
+Участники, Проекты, Услуги, Идеи, Темы, 
+Шаблоны
+description
+text
+
+
+
+ 
+"id"	"table"			"name"				"description"
+1	"matresources"		"Материальные ресурсы"	"Оборудование, инструменты, техника"	
+2	"venues"		"Площадки"			"Места проведения мероприятий"	
+3	"finresources"		"Финансовые ресурсы"		"Финансовые активы и фонды"	
+4	"events"			"События"			"Мероприятия и события"	
+5	"actors"			"Участники"			"Участники творческого центра 
+6	"projects"		"Проекты"			"Творческие проекты"	
+7	"services"		"Услуги"			"Предоставляемые услуги"		
+8	"ideas"			"Идеи"				"Идеи и предложения"	
+9	"topics"			"Темы"				"Темы для обсуждения"	
+10	"templates"		"Шаблоны"			"Шаблоны проектов и событий"	
+
+
+Таблица hexagon_ icons (Шестиугольные иконки для оформления страниц)
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+name
+character varying(20)
+
+actors, matresources , finresources, venues, 
+services, ideas  
+Description
+TEXT
+
+Описание
+attachment
+character varying(255)
+
+Ссылка на иконку/путь к иконке
+ 
+
+Таблица creative_centers
+ CREATE TABLE creative_centers (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(200),
+    location_id INTEGER REFERENCES locations(location_id),
+    level VARCHAR(20) CHECK (level IN ('global', 'regional', 'local')),
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- площадки Творческого центра
+ CREATE TABLE creative_center_venues (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(200),
+    creative_center_id INTEGER REFERENCES creative_centers (id),
+    venue_id INTEGER REFERENCES venues(venue_id),
+    venue_administrator_id INTEGER REFERENCES venue_administrators(id),
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE venue_administrators (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(200),
+    actor_id INTEGER REFERENCES actors(actor_id),
+    venue_id INTEGER REFERENCES venues(venue_id),
+    contact_info_id NTEGER REFERENCES contact_info(id),
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+-- Системные команды
+CREATE TABLE system_commands (
+    id SERIAL PRIMARY KEY,
+    category TEXT,
+    command TEXT NOT NULL,
+    description TEXT,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Лог развертывания системы
+CREATE TABLE system_deployment_log (
+    deployment_id SERIAL PRIMARY KEY,
+    component_name VARCHAR(100) NOT NULL,
+    component_type VARCHAR(50) NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    details TEXT,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);

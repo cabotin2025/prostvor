@@ -1,0 +1,28 @@
+Избранное.
+Таблица favorites
+Наименование 
+поля
+Формат поля
+Ограничение
+Описание
+favorite _id
+integer
+NOT NULL
+SERIAL PRIMARY KEY
+actor_id
+integer
+NOT NULL 
+REFERENCES 
+actors(actor_id)
+
+entity_id
+integer
+NOT NULL 
+REFERENCES 
+entities(entity_id)
+
+created_at
+timestamp with time zone
+
+
+
